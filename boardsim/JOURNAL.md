@@ -1,6 +1,6 @@
 # boardsim journal
 
-## ⏸ Paused here (where we left off)
+## ⏸ Paused here (where we left off) — resumed 5:00 a.m. Eastern, Dec 9
 
 Paused at your request. All work is committed and pushed to `board-sim` on your fork.
 
@@ -73,6 +73,8 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Resumed at 5 a.m. Eastern (scheduled). Same machine, nothing lost. Four Sonnet subagents
+  finishing copper, heat, circuit/power and firmware from their partial files.
 - Measured-board research done (`benchmarks/system/`, `docs/notes/system-benchmarks.md`):
   all six TI motor-driver layouts download without login and convert to KiCad; our importer
   reads all six. Missing: ambient temps for three designs, heat-sink details, per-part loss
