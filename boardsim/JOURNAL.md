@@ -60,6 +60,16 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Limitations / open issues
 
+- **Firmware: Renode's own test suite can't run here.** All 32 selected Robot tests fail
+  because they download firmware from `dl.antmicro.com`, which this environment's network
+  blocks (HTTP 403). Our own ADC checks do pass, including reproducing Renode's published F072
+  ADC test values (745/1489). **Look at:** allow `dl.antmicro.com` in the environment if you
+  want Renode's own suite as a reference.
+- **Firmware chips:** STM32G0 and F0 have working emulated ADCs. STM32F4 and nRF52840 run
+  but Renode has no ADC model for them. The experimental STM32G4 file the first agent wrote
+  works end-to-end and is kept, flagged `platform_approximate` (not verified against hardware).
+- **Copper:** DC only; tilted (non-45°/90°) traces carry up to +2.4% resistance error at
+  0.1 mm cells from grid staircasing (+1.2% at 0.05 mm). Via current ratings are rough.
 - **Heat under-predicts JEDEC θJA by 10–18% (mean −15%)** across nine TI datasheet rows
   (LM358B, TLV9062, SN74HC04, SN74LVC1G04, LM1117, LM317). Always low, never high, so it's
   a systematic bias, not noise — likely optimistic convection/radiation or missing
@@ -79,6 +89,12 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Copper done (Sonnet): 18 tests. Straight/parallel traces, via barrel, via-array split
+  within 1%; L-corner 0.561 vs 0.559 squares; disc −0.6%; IPC-2221 matches published values.
+  100×100 mm 4-layer at 0.2 mm in ~4 s on one core.
+- Firmware done (Sonnet): 42 tests (~2.5 min). ADC sweep exact within 1 LSB; end-to-end
+  board check passes; a wrong divider (200k vs 100k) is caught. Injected voltages are now
+  clipped to 0..Vref (Renode wrapped over-range input).
 - Heat done (Sonnet): 34 tests (21 fast, 13 slow ≈90 s). Hand-calculated cases 1e-9 to 3%,
   energy balance ≈1e-12, JEDEC θJA −10.5% to −17.6% vs datasheets. 100×100 mm 4-layer at
   0.5 mm ≈6 s; real KiCad boards 5–8 s.
