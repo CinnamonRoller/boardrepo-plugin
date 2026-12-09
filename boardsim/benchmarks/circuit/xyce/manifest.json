@@ -1,0 +1,731 @@
+{
+ "source": "Xyce_Regression master",
+ "pool_counts": {
+  "error": 157,
+  "fail": 33,
+  "pass": 167,
+  "excluded": 283
+ },
+ "pool_exclusion_reasons": [
+  [
+   "external include files (kept out of the subset)",
+   146
+  ],
+  [
+   "Xyce Y-devices",
+   61
+  ],
+  [
+   ".step parameter sweeps (no ngspice equivalent in batch netlists)",
+   47
+  ],
+  [
+   "ERROR: fatal error in ngspice, exit(1)",
+   31
+  ],
+  [
+   "Fatal error: m1: effective channel length less than zero; doAnalyses: parameter value out of range o",
+   18
+  ],
+  [
+   "Xyce .global_param",
+   9
+  ],
+  [
+   ".measure output not in .prn",
+   8
+  ],
+  [
+   "Error on line 7 or its substitute:; Unable to find definition of model in_pre; Error: circuit not pa",
+   6
+  ],
+  [
+   "Error on line:; Unable to find definition of given model; Error: circuit not parsed.",
+   6
+  ],
+  [
+   "Formula() error.; ERROR: fatal error in ngspice, exit(1)",
+   5
+  ],
+  [
+   "Error on line:; could not find a valid modelname; Error: circuit not parsed.",
+   5
+  ],
+  [
+   "Error on line 11 or its substitute:; Unable to find definition of model in_1; Error: circuit not par",
+   5
+  ],
+  [
+   "Error on line 8 or its substitute:; Unable to find definition of model in_pre; Error: circuit not pa",
+   5
+  ],
+  [
+   "ngspice timed out after 30 s",
+   5
+  ],
+  [
+   "unreadable .prn",
+   3
+  ],
+  [
+   "Error in line   v$; ERROR: fatal error in ngspice, exit(1)",
+   3
+  ],
+  [
+   "Error on line 7 or its substitute:; unknown parameter (nlcore); Error: circuit not parsed.",
+   3
+  ],
+  [
+   "Error on line 2 or its substitute:; Error: circuit not parsed.",
+   3
+  ],
+  [
+   "Error on line 6 or its substitute:; could not find a valid modelname; Error: circuit not parsed.",
+   3
+  ],
+  [
+   "Error on line 3 or its substitute:; Unable to find definition of model sw; Error: circuit not parsed",
+   3
+  ],
+  [
+   "PTerror: syntax error, parsing stopped at; Error on line 2 or its substitute:; Error: circuit not pa",
+   2
+  ],
+  [
+   "Error on line 6 or its substitute:; unknown parameter (age); Error: circuit not parsed.",
+   2
+  ],
+  [
+   "Error on line:; Error: circuit not parsed.",
+   2
+  ],
+  [
+   "Error: no such function 'if'; Error: no such function 'if'; Error on line:; Error: circuit not parse",
+   2
+  ],
+  [
+   ".dc dec/oct/list form",
+   2
+  ]
+ ],
+ "cases": [
+  {
+   "case": "ABM/limit.cir",
+   "status": "fail",
+   "max_error": 1.0,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_ABS/abs.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_ACOS_ASIN/acos_asin.cir",
+   "status": "pass",
+   "max_error": 0.0003823852815859497,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_ATAN_TAN/atan_tan.cir",
+   "status": "pass",
+   "max_error": 3.969575924448916e-05,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_EXPLN/exp_ln.cir",
+   "status": "pass",
+   "max_error": 0.00028379271206919576,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_FUNC/func.cir",
+   "status": "pass",
+   "max_error": 1.2507831999952756e-05,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_LOG/log.cir",
+   "status": "fail",
+   "max_error": 1.3025857973580226,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "ABM_NINT_FMOD/nint.cir",
+   "status": "pass",
+   "max_error": 1.3895434286373512e-08,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": [
+    "tran:{NINT(V(1)+6.0)}"
+   ]
+  },
+  {
+   "case": "ABM_SCT/sct.cir",
+   "status": "pass",
+   "max_error": 0.0005648991835003887,
+   "tolerance": 0.005,
+   "columns": 5,
+   "skipped_columns": []
+  },
+  {
+   "case": "BSIMSOI3/b3soiTranDefaults.cir",
+   "status": "pass",
+   "max_error": 0.0033515380189308606,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "BSRC/Bsrc_A1.cir",
+   "status": "pass",
+   "max_error": 0.00038986354775881644,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "BUG_139/in_line_comment.cir",
+   "status": "pass",
+   "max_error": 2.5042733965877583e-09,
+   "tolerance": 0.005,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "BUG_458/bug458.cir",
+   "status": "fail",
+   "max_error": 0.9023499987629656,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "COMPARATOR/comparator.cir",
+   "status": "fail",
+   "max_error": 0.9630655292545613,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "COMPLEX_NUM/test2.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.005,
+   "columns": 1,
+   "skipped_columns": [
+    "dc:{R0}",
+    "dc:{RE(R0)}",
+    "dc:{IMG(R0)}"
+   ]
+  },
+  {
+   "case": "DIODE/Zener_5229.cir",
+   "status": "pass",
+   "max_error": 0.0002664050803280762,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "DIODE_CMC/DiodeClipper.cir",
+   "status": "fail",
+   "max_error": 0.07506123999892884,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "EKV26/inverter_transient_ekv26.cir",
+   "status": "fail",
+   "max_error": 0.7019418238285547,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "EXPPRINT/expPrint.cir",
+   "status": "pass",
+   "max_error": 1.3322676295501878e-15,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": [
+    "dc:{(ABS(I(VT1)))}"
+   ]
+  },
+  {
+   "case": "GLOBALNODE/global2.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "IEXP/iexp.cir",
+   "status": "pass",
+   "max_error": 0.004039740860116808,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "INDUCTOR/inductor.cir",
+   "status": "pass",
+   "max_error": 5.000858106921559e-10,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "INIT_CONDS/comparatorIC.cir",
+   "status": "fail",
+   "max_error": 0.8333333333333334,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "INVERT1/invert1.cir",
+   "status": "fail",
+   "max_error": 0.27209351038218166,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "IPULSE/ipulse.cir",
+   "status": "pass",
+   "max_error": 2.842170943040401e-15,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "IPWL/ipwl.cir",
+   "status": "pass",
+   "max_error": 6.66666810644756e-10,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "ISFFM/isffm.cir",
+   "status": "pass",
+   "max_error": 0.0015928917975812935,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "ISIN/isin.cir",
+   "status": "pass",
+   "max_error": 0.00011233950782597479,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "JUNCAP200/DiodeClipper.cir",
+   "status": "fail",
+   "max_error": 0.0816051410776313,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "LOAD/load.cir",
+   "status": "pass",
+   "max_error": 2.396344298671876e-05,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "LTRA/ltra-rc.cir",
+   "status": "pass",
+   "max_error": 0.0007986681413134726,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "MCNC_BJT_LATCH/latch.cir",
+   "status": "pass",
+   "max_error": 0.004462370201544886,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "MCNC_BJT_OPAMPAL/opampal.cir",
+   "status": "pass",
+   "max_error": 0.0019520267732634287,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "MEXTRAM/RGummel_Ib.cir",
+   "status": "fail",
+   "max_error": 206159.18573065108,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "MINCAPRES/mincr.cir",
+   "status": "fail",
+   "max_error": 2.1377101003798087,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": [
+    "tran:V(2A)",
+    "tran:{V(2A)/V(2B)}",
+    "tran:{I(R1)/I(R2)}",
+    "tran:{I(R3)/I(R4)}"
+   ]
+  },
+  {
+   "case": "MINDUCTORS/InductorICBug.cir",
+   "status": "fail",
+   "max_error": 1.09283367008161,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "MODEL_BINNING/dcModelBinning.cir",
+   "status": "pass",
+   "max_error": 7.297804816796407e-10,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "MOS6/invert_mos6.cir",
+   "status": "fail",
+   "max_error": 0.37659124907930025,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "MULTIPLICITY_FACTOR/inductor_ic.cir",
+   "status": "fail",
+   "max_error": 0.9999940333649565,
+   "tolerance": 0.02,
+   "columns": 5,
+   "skipped_columns": [
+    "tran:V(1A)",
+    "tran:V(2A)",
+    "tran:V(3A)",
+    "tran:V(4A)"
+   ]
+  },
+  {
+   "case": "NMESFET/nmesfet.cir",
+   "status": "pass",
+   "max_error": 8.383501030711644e-08,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "NMOS1_DC/nmos1.cir",
+   "status": "pass",
+   "max_error": 0.0001187772749745143,
+   "tolerance": 0.005,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "NMOS3_DC/mos3_dc.cir",
+   "status": "pass",
+   "max_error": 0.0002304350576804646,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "NPN_DC/npn1.cir",
+   "status": "pass",
+   "max_error": 0.0007048083023273049,
+   "tolerance": 0.005,
+   "columns": 5,
+   "skipped_columns": []
+  },
+  {
+   "case": "ONESHOT/one-shot.cir",
+   "status": "fail",
+   "max_error": 0.8772720436698791,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "PARAMS2/Params_A0.cir",
+   "status": "pass",
+   "max_error": 1.0842021724855044e-16,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "PARAM_REFACTOR/paramHomotopy.cir",
+   "status": "fail",
+   "max_error": 0.050000000419999815,
+   "tolerance": 0.005,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "PARSER/bug_203.cir",
+   "status": "pass",
+   "max_error": 1.0918641323975313e-09,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "PJFET_SWITCH/pjfet_tran.cir",
+   "status": "pass",
+   "max_error": 0.0038233857168977242,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "PMOS1_DC/pmos1.cir",
+   "status": "pass",
+   "max_error": 0.0008843589066462837,
+   "tolerance": 0.005,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "PNP_DC/pnp1.cir",
+   "status": "pass",
+   "max_error": 0.00025481408810271606,
+   "tolerance": 0.005,
+   "columns": 5,
+   "skipped_columns": []
+  },
+  {
+   "case": "POLYG/polyg.cir",
+   "status": "fail",
+   "max_error": 0.8716649610576503,
+   "tolerance": 0.02,
+   "columns": 7,
+   "skipped_columns": []
+  },
+  {
+   "case": "PSP102/idvg0_Id_T27.cir",
+   "status": "fail",
+   "max_error": 0.8765771140760087,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "RESET/reset.cir",
+   "status": "pass",
+   "max_error": 0.010417715587803932,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "RESISTOR/DefaultValueWarning.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.005,
+   "columns": 1,
+   "skipped_columns": [
+    "dc:V(1A)",
+    "dc:V(2A)",
+    "dc:V(3A)"
+   ]
+  },
+  {
+   "case": "RESISTOR_TD/temp_dep.cir",
+   "status": "pass",
+   "max_error": 7.642631091751361e-10,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "SEMIC_CAPACITOR/semicap.cir",
+   "status": "pass",
+   "max_error": 0.012138865310494573,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "SEMIC_RESISTOR/semic_resistor.cir",
+   "status": "pass",
+   "max_error": 1.734723475976807e-16,
+   "tolerance": 0.005,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "SOLN_DEP_RES/multSolDepRes.cir",
+   "status": "pass",
+   "max_error": 2.500000046567474e-09,
+   "tolerance": 0.005,
+   "columns": 6,
+   "skipped_columns": [
+    "dc:R2:R",
+    "dc:{1.0+SCALAR*V(CNTL)}",
+    "dc:{DDX(1.0+SCALAR*V(CNTL),V(CNTL))}",
+    "dc:{1.0/(1.0+SCALAR*V(CNTL))}",
+    "dc:{DDX(1.0/(1.0+SCALAR*V(CNTL)),V(CNTL))}",
+    "dc:{V(2)/(1.0+SCALAR*V(CNTL))}",
+    "dc:{DDX(V(2)/(1.0+SCALAR*V(CNTL)),V(CNTL))}"
+   ]
+  },
+  {
+   "case": "SOURCES/ebh.cir",
+   "status": "pass",
+   "max_error": 2.4371886280359608e-06,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": [
+    "tran:V(3A)",
+    "tran:{V(4A)-V(4B)}",
+    "tran:{V(2)/2+V(3A)/3+V(4A)}"
+   ]
+  },
+  {
+   "case": "SUBCKT/subckt_b0.cir",
+   "status": "fail",
+   "max_error": 0.6283293406941877,
+   "tolerance": 0.005,
+   "columns": 6,
+   "skipped_columns": []
+  },
+  {
+   "case": "SUPERNODE/supernode1.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.005,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "TEMPCAP/tempcap.cir",
+   "status": "fail",
+   "max_error": 1.0,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "TEMPIND/tempind.cir",
+   "status": "pass",
+   "max_error": 0.009539957462636892,
+   "tolerance": 0.02,
+   "columns": 2,
+   "skipped_columns": []
+  },
+  {
+   "case": "TL1X/TL1X_mpi.cir",
+   "status": "pass",
+   "max_error": 0.0020027511902700633,
+   "tolerance": 0.02,
+   "columns": 5,
+   "skipped_columns": []
+  },
+  {
+   "case": "TRANSLINE/transline.cir",
+   "status": "fail",
+   "max_error": 0.03840000010231937,
+   "tolerance": 0.02,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "USERS_GUIDE/DiodeClipper.cir",
+   "status": "pass",
+   "max_error": 0.00023291003482117382,
+   "tolerance": 0.02,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "VCCS/vccs.cir",
+   "status": "pass",
+   "max_error": 9.868649107779169e-17,
+   "tolerance": 0.005,
+   "columns": 3,
+   "skipped_columns": []
+  },
+  {
+   "case": "VCVS/vcvs.cir",
+   "status": "pass",
+   "max_error": 2.000000069204759e-09,
+   "tolerance": 0.005,
+   "columns": 4,
+   "skipped_columns": []
+  },
+  {
+   "case": "VEXP/vexp.cir",
+   "status": "pass",
+   "max_error": 0.002437457976361042,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "VPULSE/vpulse.cir",
+   "status": "pass",
+   "max_error": 3.0531133177191805e-16,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "VPWL/vpwl.cir",
+   "status": "fail",
+   "max_error": 0.42857142857142855,
+   "tolerance": 0.02,
+   "columns": 6,
+   "skipped_columns": []
+  },
+  {
+   "case": "VSFFM/vsffm.cir",
+   "status": "pass",
+   "max_error": 0.000564656602750077,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  },
+  {
+   "case": "VSIN/bug1679.cir",
+   "status": "pass",
+   "max_error": 1.6829515589728873e-07,
+   "tolerance": 0.02,
+   "columns": 1,
+   "skipped_columns": []
+  }
+ ]
+}

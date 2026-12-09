@@ -36,6 +36,9 @@ __all__ = ["run", "ipc2152_current", "ipc2152_area_mil2", "ipc2152_temp_rise", "
 MIL_MM = 0.0254
 RHO20 = 1.0 / COPPER_CONDUCTIVITY_S_M  # ohm*m at 20 degC
 
+MIN_DRILL_MM = 0.05           # drills below this are treated as missing data
+DEFAULT_DRILL_MM = 0.3
+
 DEFAULTS = {
     "cell_mm": None,              # None = adaptive (min solved-net track width / 3, 0.1..0.25 mm)
     "supersample": 4,             # coverage sub-samples per cell edge
@@ -398,19 +401,32 @@ def run(board: Board, load: LoadCase, options: dict | None = None) -> SimResult:
                 _fill_pad(canv[lidx[ln]], p)
         # barrels: vias + plated through-hole pads
         barrels = []
+        n_default_drill = 0
+
+        def _drill(d, what):
+            nonlocal n_default_drill
+            if d is None or d < MIN_DRILL_MM:
+                n_default_drill += 1
+                return DEFAULT_DRILL_MM
+            return d
         for v in vias:
             a, b = (lidx.get(v.layers[0], 0), lidx.get(v.layers[1], nl - 1))
             a, b = min(a, b), max(a, b)
-            barrels.append({"kind": "via", "obj": v, "at": v.at, "drill": v.drill_mm,
+            barrels.append({"kind": "via", "obj": v, "at": v.at, "drill": _drill(v.drill_mm, "via"),
                             "t": v.plating_mm, "land": v.diameter_mm, "span": list(range(a, b + 1)),
                             "ends": (a, b), "shape": "circle", "size": (v.diameter_mm,) * 2})
         for p in pads:
             if p.drill_mm and len(pad_layers[id(p)]) > 1:
                 ls = sorted(lidx[n] for n in pad_layers[id(p)])
-                barrels.append({"kind": "pth", "obj": p, "at": p.at, "drill": p.drill_mm,
+                barrels.append({"kind": "pth", "obj": p, "at": p.at, "drill": _drill(p.drill_mm, "pth"),
                                 "t": 0.025, "land": min(p.size), "span": list(range(ls[0], ls[-1] + 1)),
                                 "ends": (ls[0], ls[-1]), "shape": _pad_shape(p), "size": p.size,
                                 "layers": set(ls)})
+        if n_default_drill:
+            findings.append(Finding("info", f"net {net}", f"{n_default_drill} via/plated hole(s) "
+                                    f"have a missing or <{MIN_DRILL_MM} mm drill; assumed "
+                                    f"{DEFAULT_DRILL_MM} mm drill (missing data).",
+                                    value=DEFAULT_DRILL_MM, unit="mm"))
         for br in barrels:
             if br["kind"] == "via":
                 for li in br["ends"]:
@@ -462,6 +478,7 @@ def run(board: Board, load: LoadCase, options: dict | None = None) -> SimResult:
             for (la, na), (lb, nb) in zip(names[:-1], names[1:]):
                 L = abs(zmid[cnames[lb]] - zmid[cnames[la]])
                 r = via_barrel_resistance(br["drill"], br["t"], L, float(temp[la, cy, cx]))
+                br["r"] = br.get("r", 0.0) + r
                 links.append(Link(na, nb, 1.0 / r, name=f"B{bi}:{la}-{lb}", deposit=(la, cy, cx)))
 
         try:
@@ -556,7 +573,8 @@ def run(board: Board, load: LoadCase, options: dict | None = None) -> SimResult:
             rating_err = via_current_rating(d, t, err_rise)
             rise = ipc2152_temp_rise(cur, math.pi * (d + t), t) if cur > 0 else 0.0
             rec = {"net": net, "kind": br["kind"], "at": [float(br["at"][0]), float(br["at"][1])],
-                   "drill_mm": d, "plating_mm": t, "current_a": cur, "rating_a": rating,
+                   "drill_mm": d, "plating_mm": t, "resistance_ohm": br.get("r"),
+                   "current_a": cur, "rating_a": rating,
                    "utilisation": cur / rating if rating else None, "temp_rise_c": rise}
             if br["kind"] == "pth":
                 rec["ref"] = f"{br['obj'].ref}.{br['obj'].pin}"

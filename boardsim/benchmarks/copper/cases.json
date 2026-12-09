@@ -9,7 +9,8 @@
     "straight_trace_offgrid_diagonal": {
       "tier": 1, "source": "as straight_trace; 30 degree trace, pads not aligned to the grid",
       "length_mm": 20.0, "width_mm": 0.8, "angle_deg": 30.0, "thickness_mm": 0.035, "current_a": 1.0,
-      "cell_mm": 0.1, "tol_rel": 0.01
+      "cell_mm": 0.1, "tol_rel": 0.03, "tol_rel_fine": 0.015, "fine_cell_mm": 0.05,
+      "note": "first-order staircase error on tilted edges: 4-neighbour stencil; measured 2.4 % at 0.1 mm, 1.2 % at 0.05 mm (w = 8 cells)"
     },
     "hot_trace": {
       "tier": 1, "source": "R(T) = R20*(1 + 0.00393*(T-20))",

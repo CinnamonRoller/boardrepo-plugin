@@ -1,0 +1,960 @@
+{
+ "source": "ngspice tag ngspice-42 (tests/)",
+ "cases": [
+  {
+   "case": "bsim1/test.cir",
+   "status": "pass",
+   "max_error": 1.476279248691551e-06,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim2/test.cir",
+   "status": "pass",
+   "max_error": 8.085597197742923e-08,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soidd/RampVg2.cir",
+   "status": "pass",
+   "max_error": 1.6653345369377348e-15,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": [
+    "tran:@m1[vbs]"
+   ]
+  },
+  {
+   "case": "bsim3soidd/inv2.cir",
+   "status": "pass",
+   "max_error": 1.979055026524179e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soidd/t3.cir",
+   "status": "pass",
+   "max_error": 6.275226567388274e-08,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soidd/t4.cir",
+   "status": "pass",
+   "max_error": 2.1082366814284125e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soidd/t5.cir",
+   "status": "pass",
+   "max_error": 1.9383900313069322e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soifd/RampVg2.cir",
+   "status": "pass",
+   "max_error": 1.6653345369377348e-15,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": [
+    "tran:@m1[vbs]"
+   ]
+  },
+  {
+   "case": "bsim3soifd/inv2.cir",
+   "status": "pass",
+   "max_error": 1.9976551222100624e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soifd/t3.cir",
+   "status": "pass",
+   "max_error": 6.746009082957714e-08,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soifd/t4.cir",
+   "status": "pass",
+   "max_error": 2.2343423522248288e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soifd/t5.cir",
+   "status": "pass",
+   "max_error": 1.9492821194964406e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soipd/RampVg2.cir",
+   "status": "pass",
+   "max_error": 1.6653345369377348e-15,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soipd/inv2.cir",
+   "status": "pass",
+   "max_error": 1.9876332057137496e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soipd/t3.cir",
+   "status": "pass",
+   "max_error": 4.664579860284079e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soipd/t4.cir",
+   "status": "fail",
+   "max_error": 0.15477731120816324,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "bsim3soipd/t5.cir",
+   "status": "pass",
+   "max_error": 1.5386294377195617e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "filters/lowpass.cir",
+   "status": "pass",
+   "max_error": 1.2183294303444699e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/diffpair.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/fourbitadder.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/mosamp.cir",
+   "status": "pass",
+   "max_error": 0.00483495408337497,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/mosmem.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/rc.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/rca3040.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/rtlinv.cir",
+   "status": "pass",
+   "max_error": 6.979487693499209e-05,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "general/schmitt.cir",
+   "status": "fail",
+   "max_error": 0.6197486999578471,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "hfet/id_vgs.cir",
+   "status": "pass",
+   "max_error": 3.199165965205828e-06,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "hfet/inverter.cir",
+   "status": "fail",
+   "max_error": 0.05145792827168093,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": [
+    "tran:time"
+   ]
+  },
+  {
+   "case": "jfet/jfet_vds-vgs.cir",
+   "status": "pass",
+   "max_error": 9.474667240683418e-08,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mes/subth.cir",
+   "status": "pass",
+   "max_error": 1.0719906135067592e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa.cir",
+   "status": "pass",
+   "max_error": 0.00013093119279060253,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa11.cir",
+   "status": "pass",
+   "max_error": 5.3404821090462e-06,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa13.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa14.cir",
+   "status": "pass",
+   "max_error": 4.1311870404488766e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa15.cir",
+   "status": "pass",
+   "max_error": 4.9003423025021925e-05,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesa21.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesgout.cir",
+   "status": "pass",
+   "max_error": 7.517893400796783e-06,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesinv.cir",
+   "status": "pass",
+   "max_error": 1.1658494118394254e-05,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mesa/mesosc.cir",
+   "status": "pass",
+   "max_error": 0.00030598171857132683,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mos6/mos6inv.cir",
+   "status": "pass",
+   "max_error": 2.8642868244785606e-07,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "mos6/simpleinv.cir",
+   "status": "fail",
+   "max_error": 5000575890.142499,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": [
+    "tran:v(12)"
+   ]
+  },
+  {
+   "case": "polezero/filt_bridge_t.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:pole(2), dc:zero(2))",
+   "skipped_columns": [
+    "dc:pole(2)",
+    "dc:zero(2)"
+   ]
+  },
+  {
+   "case": "polezero/filt_multistage.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:pole(2))",
+   "skipped_columns": [
+    "dc:pole(2)"
+   ]
+  },
+  {
+   "case": "polezero/filt_rc.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no .print tables in gold output",
+   "skipped_columns": []
+  },
+  {
+   "case": "polezero/pz2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:pole(2), dc:pole(4))",
+   "skipped_columns": [
+    "dc:pole(2)",
+    "dc:pole(4)"
+   ]
+  },
+  {
+   "case": "polezero/pzt.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:pole(2))",
+   "skipped_columns": [
+    "dc:pole(2)"
+   ]
+  },
+  {
+   "case": "polezero/simplepz.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:zero(1))",
+   "skipped_columns": [
+    "dc:zero(1)"
+   ]
+  },
+  {
+   "case": "regression/func/func-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/ex1a.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/ex1b.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/ex2a.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/ex3a.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/scope-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/scope-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/lib-processing/scope-3.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/ac-zero.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/alter-vec.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/asrc-tc-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/asrc-tc-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/bugs-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/bugs-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/dollar-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/empty-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/if-elseif.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/log-functions-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/resume-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/test-noise-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/misc/test-noise-3.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/model/binning-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/model/instance-defaults.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/model/special-names-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/parser/bxpressn-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/parser/minus-minus.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/parser/xpressn-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/parser/xpressn-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/parser/xpressn-3.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/pz/ac-resistance.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/sens/sens-ac-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/sens/sens-ac-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/sens/sens-dc-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/sens/sens-dc-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/subckt-processing/global-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/subckt-processing/model-scope-5.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/temper/temper-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/temper/temper-2.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/temper/temper-3.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "regression/temper/temper-res-1.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "resistance/res_array.cir",
+   "status": "fail",
+   "max_error": 0.5,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "resistance/res_partition.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "resistance/res_simple.cir",
+   "status": "pass",
+   "max_error": 0.0,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "sensitivity/diffpair.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (dc:q1:br, dc:q1:eg, dc:q1:fc, dc:q1:nc)",
+   "skipped_columns": [
+    "dc:q1:br",
+    "dc:q1:eg",
+    "dc:q1:fc",
+    "dc:q1:nc",
+    "dc:q1:ne",
+    "dc:q1:nf",
+    "dc:q1:rb",
+    "dc:q1:rbm",
+    "dc:q1:tnom",
+    "dc:q1:xti",
+    "dc:q1_area",
+    "dc:q1_areab",
+    "dc:q1_m",
+    "dc:q1_temp",
+    "dc:q2:bf",
+    "dc:q2:eg",
+    "dc:q2:fc",
+    "dc:q2:is",
+    "dc:q2:ne",
+    "dc:q2:nf",
+    "dc:q2:nr",
+    "dc:q2:rbm",
+    "dc:q2:tnom",
+    "dc:q2:vaf",
+    "dc:q2_area",
+    "dc:q2_areab",
+    "dc:q2_areac",
+    "dc:q2_temp",
+    "dc:q3:bf",
+    "dc:q3:br",
+    "dc:q3:fc",
+    "dc:q3:is",
+    "dc:q3:nc",
+    "dc:q3:nf",
+    "dc:q3:nr",
+    "dc:q3:rb",
+    "dc:q3:tnom",
+    "dc:q3:vaf",
+    "dc:q3:xti",
+    "dc:q3_areab",
+    "dc:q3_areac",
+    "dc:q3_m",
+    "dc:q4:bf",
+    "dc:q4:br",
+    "dc:q4:eg",
+    "dc:q4:is",
+    "dc:q4:nc",
+    "dc:q4:ne",
+    "dc:q4:nr",
+    "dc:q4:rb",
+    "dc:q4:rbm",
+    "dc:q4:vaf",
+    "dc:q4:xti",
+    "dc:q4_area",
+    "dc:q4_areac",
+    "dc:q4_m",
+    "dc:q4_temp",
+    "dc:rbias_m",
+    "dc:rbias_scale",
+    "dc:rc1",
+    "dc:rc1_scale",
+    "dc:rc2",
+    "dc:rc2_m",
+    "dc:rs1",
+    "dc:rs1_m",
+    "dc:rs1_scale",
+    "dc:rs2_m",
+    "dc:rs2_scale",
+    "dc:vcc",
+    "dc:vdm",
+    "dc:vee"
+   ]
+  },
+  {
+   "case": "transient/fourbitadder.cir",
+   "status": "pass",
+   "max_error": 5.555555558799262e-08,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/cpl3_4_line.cir",
+   "status": "fail",
+   "max_error": 0.09958082692031811,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/cpl_ibm2.cir",
+   "status": "pass",
+   "max_error": 0.0007350923798791213,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/ltra1_1_line.cir",
+   "status": "pass",
+   "max_error": 9.177615467517217e-06,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/ltra2_2_line.cir",
+   "status": "pass",
+   "max_error": 5.791669555816285e-06,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/txl1_1_line.cir",
+   "status": "pass",
+   "max_error": 0.0010024059522089526,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "transmission/txl2_3_line.cir",
+   "status": "fail",
+   "max_error": 0.03634990641820065,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "vbic/CEamp.cir",
+   "status": "pass",
+   "max_error": 1.5845428718855046e-06,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": [
+    "dc:pole(2)",
+    "dc:pole(4)",
+    "dc:zero(1)",
+    "dc:zero(3)"
+   ]
+  },
+  {
+   "case": "vbic/FG.cir",
+   "status": "pass",
+   "max_error": 3.094462490138598e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "vbic/FO.cir",
+   "status": "pass",
+   "max_error": 4.093800064587954e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "vbic/diffamp.cir",
+   "status": "pass",
+   "max_error": 5.3366134424758e-06,
+   "tolerance": 0.02,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "vbic/noise_scale_test.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "no comparable columns (ac:v(inoise_spectr)",
+   "skipped_columns": [
+    "ac:v(inoise_spectr"
+   ]
+  },
+  {
+   "case": "vbic/temp.cir",
+   "status": "pass",
+   "max_error": 2.3194300043906196e-07,
+   "tolerance": 0.002,
+   "reason": "",
+   "skipped_columns": []
+  },
+  {
+   "case": "xspice/digital/d_ram.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "xspice/digital/d_source.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  },
+  {
+   "case": "xspice/digital/d_state.cir",
+   "status": "excluded",
+   "max_error": null,
+   "tolerance": null,
+   "reason": "uses .control scripting",
+   "skipped_columns": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "renode": "1.15.3 portable dotnet",
+  "command": "renode-test <suite>.robot",
+  "result": "0 of 32 passed; all 32 failed on dl.antmicro.com downloads (SVD files, Zephyr/test binaries) that the sandbox proxy blocks (HTTP 403). Not a Renode defect.",
+  "suites": {
+    "platforms/STM32F072b.robot": {"pass": 0, "fail": 6},
+    "platforms/STM32F4_Discovery.robot": {"pass": 0, "fail": 8},
+    "platforms/STM32F103.robot": {"pass": 0, "fail": 0, "note": "no test cases run"},
+    "unit-tests/it-status.robot": {"pass": 0, "fail": 10},
+    "unit-tests/mpu.robot": {"pass": 0, "fail": 4},
+    "unit-tests/arm-m.robot": {"pass": 0, "fail": 1},
+    "unit-tests/stm32f4-erase.robot": {"pass": 0, "fail": 3}
+  },
+  "substitute": "STM32F072b 'Should Read ADC' values (600 mV->745, 1200 mV->1489) are reproduced offline by tests/test_firmware.py::test_renode_reference_adc_values using boardsim's own firmware on the G0 model (same STM32_ADC_Common code)."
+}

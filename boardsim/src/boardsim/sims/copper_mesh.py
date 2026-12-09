@@ -325,7 +325,7 @@ def _solve_spd(A: sp.csr_matrix, b: np.ndarray, coords: np.ndarray, method: str,
                rtol: float) -> tuple[np.ndarray, dict]:
     n = A.shape[0]
     if method == "auto":
-        method = "direct" if n <= 150_000 else "amg"
+        method = "direct" if n <= 250_000 else "amg"
     if method == "direct":
         x = spla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A").solve(b)
         return x, {"method": "direct (SuperLU)", "iterations": 0}
@@ -434,7 +434,7 @@ def solve_mesh(grid: Grid, cond: np.ndarray, ports: list[Port], links: list[Link
         fa, fb = fa[ok], fb[ok]
         ga, gb = flat[fa], flat[fb]
         oa, ob = is_owned[fa], is_owned[fb]
-        G = np.where(oa & ~ob, 2 * gb, np.where(ob & ~oa, 2 * ga, 2 * ga * gb / (ga + gb)))
+        G = np.where(oa & ~ob, 2 * gb, np.where(ob & ~oa, 2 * ga, (ga + gb) / 2))
         na, nb = node[fa], node[fb]
         keep = na != nb
         ea.append(na[keep]); eb.append(nb[keep]); eg.append(G[keep])

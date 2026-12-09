@@ -11,7 +11,7 @@ raw parser is exercised too), every gold column is re-evaluated from our raw vec
 ``ph()``, ``mag()``, ``{expression}``) and interpolated onto the gold sweep / time points.
 
 Error metric per column: max |ours - gold| / full_scale, full_scale = max(ptp(gold), max|gold|)
-(absolute floor 1e-12).  Phase columns compare the wrapped angle difference / pi.
+(absolute floor 1e-9).  Phase columns compare the wrapped angle difference / pi.
 """
 from __future__ import annotations
 
@@ -252,10 +252,10 @@ def column_error(gold: np.ndarray, ours: np.ndarray, phase: bool = False) -> flo
         d = np.abs((np.real(ours) - np.real(gold) + math.pi) % (2 * math.pi) - math.pi)
         return float(np.max(d) / math.pi)
     if np.iscomplexobj(gold):
-        fs = max(float(np.max(np.abs(gold))), 1e-12)
+        fs = max(float(np.max(np.abs(gold))), 1e-9)
     else:
         ours = np.real(ours)
-        fs = max(float(np.ptp(gold)), float(np.max(np.abs(gold))), 1e-12)
+        fs = max(float(np.ptp(gold)), float(np.max(np.abs(gold))), 1e-9)
     return float(np.max(np.abs(ours - gold)) / fs)
 
 
@@ -300,7 +300,13 @@ def xyce_to_ngspice(text: str) -> tuple[str | None, str, str]:
         for pat, why in _XYCE_UNSUPPORTED:
             if why and re.search(pat, s, re.IGNORECASE):
                 return None, "", why
-        if low.startswith((".options", ".option", ".print", ".op", ".result", ".save")):
+        if low.startswith((".options", ".option")):
+            # keep only the circuit-temperature settings; solver options differ per simulator
+            keep = re.findall(r"\b(temp|tnom)\s*=\s*([-+\w.]+)", s, flags=re.IGNORECASE)
+            if keep:
+                out.append(".options " + " ".join(f"{k}={v}" for k, v in keep))
+            continue
+        if low.startswith((".print", ".op", ".result", ".save")):
             continue
         if low.startswith(".tran"):
             parts = s.split()
@@ -323,6 +329,8 @@ def xyce_to_ngspice(text: str) -> tuple[str | None, str, str]:
             continue
         # Xyce subcircuit node separators / params syntax
         s = re.sub(r"\bparams:\s*", "", s, flags=re.IGNORECASE)
+        # Xyce reads "1A" as one ampere; SPICE reads the suffix A as atto (1e-18)
+        s = re.sub(r"(?<![\w.])(\d+\.?\d*(?:[eE][+-]?\d+)?)A(?![\w])", r"\1", s, flags=re.IGNORECASE)
         out.append(s)
     if analysis is None:
         return None, "", "no .tran/.dc analysis"

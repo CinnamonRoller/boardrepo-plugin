@@ -233,6 +233,8 @@ def build_platform(mcu: McuPlatform, adc_volts: dict[tuple[str, int], float],
     cmds: list[str] = []
     if mcu.adc_kind == "renode-native":
         for (adc, ch), v in sorted(adc_volts.items()):
+            # clip like the real input stage (Renode's model wraps on overrange mV)
+            v = min(max(v, 0.0), mcu.vref_v)
             cmds.append(f"sysbus.{adc} SetDefaultValue {v * 1000.0:.6f} {ch}")
         return mcu.repl, cmds
     if mcu.adc_kind == "boardsim-python":
