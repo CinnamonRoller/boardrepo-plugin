@@ -1,0 +1,1185 @@
+{
+ "schema": "boardsim.system_results/1",
+ "tolerance_rise_frac": 0.3,
+ "tolerance_loss_frac": 0.3,
+ "fast": false,
+ "boards": {
+  "tida-010056": {
+   "status": "run",
+   "points": [
+    {
+     "board": "tida-010056",
+     "point": "load_100pct",
+     "mode": "predicted",
+     "source": "Table 5 p.26, Figure 31 (p.27, labelled 26 A RMS)",
+     "conditions": {
+      "vin": 54,
+      "idc": 30.05,
+      "i_rms": 26.6,
+      "duty": 1.0,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 29.1,
+     "measured_fet_c": 89.7,
+     "measured_rise_c": 60.6,
+     "predicted_fet_c": 75.73,
+     "predicted_rise_c": 50.73,
+     "temp_error_c": -13.97,
+     "rise_error_frac": -0.163,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "Q1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q4": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q5": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q6": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 7,
+      "hottest_fet": "Q1",
+      "pred_fet_tj_max_c": 75.73,
+      "pred_fet_tj_mean_c": 73.9,
+      "pred_fet_surface_max_c": 75.73,
+      "pred_board_max_c": 75.56,
+      "pred_fet_loss_w": 4.726,
+      "pred_part_loss_w": 5.729,
+      "pred_copper_loss_w": 0.3381,
+      "pred_total_loss_w": 6.067,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 12.1,
+      "wall_s": 12.1
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD19536KTT: Rds(on) 25 C = 2 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); theta_jb = RthJC(tab) 0.4 C/W: the D2PAK tab is soldered to the top pour.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 17.35 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: TIDUEQ9A p.10 Eq.5-9 (VM 15 V, 20 kHz).",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 29.1 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 10.064,
+      "table": "efficiency_100pct",
+      "source": {
+       "table": "Table 6",
+       "page": 28
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 6.067,
+     "loss_error_frac": -0.397,
+     "loss_matched": {
+      "predicted_fet_c": 110.16,
+      "predicted_rise_c": 85.16,
+      "temp_error_c": 20.46,
+      "rise_error_frac": 0.405,
+      "residual_loss_w": 3.997,
+      "residual_per_fet_part_w": 0.6662,
+      "total_loss_w": 10.82,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-010056",
+     "point": "load_95pct",
+     "mode": "predicted",
+     "source": "Table 5 p.26, Figure 32 (p.27, labelled 22.8 A RMS)",
+     "conditions": {
+      "vin": 54,
+      "idc": 25.95,
+      "i_rms": 22.9,
+      "duty": 0.95,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 30.2,
+     "measured_fet_c": 93.7,
+     "measured_rise_c": 63.5,
+     "predicted_fet_c": 86.21,
+     "predicted_rise_c": 61.21,
+     "temp_error_c": -7.49,
+     "rise_error_frac": -0.036,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "Q1": {
+       "edges_w": 0.28026,
+       "qrr_w": 0.19728,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q2": {
+       "edges_w": 0.28026,
+       "qrr_w": 0.19728,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q3": {
+       "edges_w": 0.28026,
+       "qrr_w": 0.19728,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "Q4": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.3460000000000003,
+       "residual_w": 0.0
+      },
+      "Q5": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.3460000000000003,
+       "residual_w": 0.0
+      },
+      "Q6": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.3460000000000003,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "Q1",
+      "pred_fet_tj_max_c": 86.21,
+      "pred_fet_tj_mean_c": 83.01,
+      "pred_fet_surface_max_c": 86.21,
+      "pred_board_max_c": 85.98,
+      "pred_fet_loss_w": 6.148,
+      "pred_part_loss_w": 7.036,
+      "pred_copper_loss_w": 0.2585,
+      "pred_total_loss_w": 7.294,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 9.9,
+      "wall_s": 9.9
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD19536KTT: Rds(on) 25 C = 2 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); theta_jb = RthJC(tab) 0.4 C/W: the D2PAK tab is soldered to the top pour.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 14.98 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: TIDUEQ9A p.10 Eq.5-9 (VM 15 V, 20 kHz).",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 30.2 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 12.107,
+      "table": "efficiency_95pct",
+      "source": {
+       "table": "Table 7",
+       "page": 28
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 7.294,
+     "loss_error_frac": -0.398,
+     "loss_matched": {
+      "predicted_fet_c": 123.95,
+      "predicted_rise_c": 98.95,
+      "temp_error_c": 30.25,
+      "rise_error_frac": 0.558,
+      "residual_loss_w": 4.813,
+      "residual_per_fet_part_w": 0.8022,
+      "total_loss_w": 12.725,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    }
+   ]
+  },
+  "tida-01485": {
+   "status": "run",
+   "points": [
+    {
+     "board": "tida-01485",
+     "point": "sweep_0_100pct_0LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 19.4,
+      "i_rms": 17.4,
+      "duty": 1.0,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 90.0,
+     "measured_rise_c": 65.4,
+     "predicted_fet_c": 73.84,
+     "predicted_rise_c": 48.84,
+     "temp_error_c": -16.16,
+     "rise_error_frac": -0.253,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 73.84,
+      "pred_fet_tj_mean_c": 73.6,
+      "pred_fet_surface_max_c": 73.75,
+      "pred_board_max_c": 73.43,
+      "pred_fet_loss_w": 1.671,
+      "pred_part_loss_w": 2.347,
+      "pred_copper_loss_w": 0.0958,
+      "pred_total_loss_w": 2.443,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 5.7,
+      "wall_s": 5.7
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 11.20 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 5.986,
+      "table": "efficiency_100pct_0LFM",
+      "source": {
+       "table": "Table 9",
+       "page": 31
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 2.443,
+     "loss_error_frac": -0.592,
+     "loss_matched": {
+      "predicted_fet_c": 140.54,
+      "predicted_rise_c": 115.54,
+      "temp_error_c": 50.54,
+      "rise_error_frac": 0.767,
+      "residual_loss_w": 3.543,
+      "residual_per_fet_part_w": 1.181,
+      "total_loss_w": 6.538,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-01485",
+     "point": "sweep_1_100pct_300LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 24.8,
+      "i_rms": 22.6,
+      "duty": 1.0,
+      "airflow_lfm": 300.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 89.0,
+     "measured_rise_c": 64.4,
+     "predicted_fet_c": 64.75,
+     "predicted_rise_c": 39.75,
+     "temp_error_c": -24.25,
+     "rise_error_frac": -0.383,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 64.75,
+      "pred_fet_tj_mean_c": 64.4,
+      "pred_fet_surface_max_c": 64.55,
+      "pred_board_max_c": 64.13,
+      "pred_fet_loss_w": 2.609,
+      "pred_part_loss_w": 3.524,
+      "pred_copper_loss_w": 0.1511,
+      "pred_total_loss_w": 3.675,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 3.6,
+      "wall_s": 3.6
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 14.32 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 7.928,
+      "table": "efficiency_100pct_300LFM",
+      "source": {
+       "table": "Table 11",
+       "page": 32
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 3.675,
+     "loss_error_frac": -0.536,
+     "loss_matched": {
+      "predicted_fet_c": 121.39,
+      "predicted_rise_c": 96.39,
+      "temp_error_c": 32.39,
+      "rise_error_frac": 0.497,
+      "residual_loss_w": 4.253,
+      "residual_per_fet_part_w": 1.4177,
+      "total_loss_w": 8.688,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-01485",
+     "point": "sweep_2_100pct_400LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 26.6,
+      "i_rms": 24.4,
+      "duty": 1.0,
+      "airflow_lfm": 400.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 90.4,
+     "measured_rise_c": 65.8,
+     "predicted_fet_c": 67.0,
+     "predicted_rise_c": 42.0,
+     "temp_error_c": -23.4,
+     "rise_error_frac": -0.362,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 67.0,
+      "pred_fet_tj_mean_c": 66.59,
+      "pred_fet_surface_max_c": 66.76,
+      "pred_board_max_c": 66.28,
+      "pred_fet_loss_w": 3.034,
+      "pred_part_loss_w": 4.042,
+      "pred_copper_loss_w": 0.1747,
+      "pred_total_loss_w": 4.216,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 3.5,
+      "wall_s": 3.5
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 15.36 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 9.101,
+      "table": "efficiency_100pct_300LFM",
+      "source": {
+       "table": "Table 11",
+       "page": 32
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 4.216,
+     "loss_error_frac": -0.537,
+     "loss_matched": {
+      "predicted_fet_c": 128.09,
+      "predicted_rise_c": 103.09,
+      "temp_error_c": 37.69,
+      "rise_error_frac": 0.567,
+      "residual_loss_w": 4.885,
+      "residual_per_fet_part_w": 1.6283,
+      "total_loss_w": 10.044,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-01485",
+     "point": "sweep_3_100pct_500LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 28.0,
+      "i_rms": 25.7,
+      "duty": 1.0,
+      "airflow_lfm": 500.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 93.0,
+     "measured_rise_c": 68.4,
+     "predicted_fet_c": 68.59,
+     "predicted_rise_c": 43.59,
+     "temp_error_c": -24.41,
+     "rise_error_frac": -0.363,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 7,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 68.59,
+      "pred_fet_tj_mean_c": 68.14,
+      "pred_fet_surface_max_c": 68.32,
+      "pred_board_max_c": 67.8,
+      "pred_fet_loss_w": 3.391,
+      "pred_part_loss_w": 4.475,
+      "pred_copper_loss_w": 0.1941,
+      "pred_total_loss_w": 4.669,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 5.0,
+      "wall_s": 5.0
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 16.17 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 9.958,
+      "table": "efficiency_100pct_300LFM",
+      "source": {
+       "table": "Table 11",
+       "page": 32
+      },
+      "extrapolated": true,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 4.669,
+     "loss_error_frac": -0.531,
+     "loss_matched": {
+      "predicted_fet_c": 131.53,
+      "predicted_rise_c": 106.53,
+      "temp_error_c": 38.53,
+      "rise_error_frac": 0.557,
+      "residual_loss_w": 5.289,
+      "residual_per_fet_part_w": 1.763,
+      "total_loss_w": 11.033,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-01485",
+     "point": "sweep_4_95pct_0LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 19.3,
+      "i_rms": 18.6,
+      "duty": 0.95,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 102.0,
+     "measured_rise_c": 77.4,
+     "predicted_fet_c": 100.08,
+     "predicted_rise_c": 75.08,
+     "temp_error_c": -1.92,
+     "rise_error_frac": -0.03,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.13896000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.2573333333333336,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.13896000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.2573333333333336,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.13896000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.2573333333333336,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 100.08,
+      "pred_fet_tj_mean_c": 99.61,
+      "pred_fet_surface_max_c": 99.93,
+      "pred_board_max_c": 99.31,
+      "pred_fet_loss_w": 3.174,
+      "pred_part_loss_w": 3.847,
+      "pred_copper_loss_w": 0.1018,
+      "pred_total_loss_w": 3.949,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 7.5,
+      "wall_s": 7.5
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 11.14 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 8.755,
+      "table": "efficiency_95pct_0LFM",
+      "source": {
+       "table": "Table 10",
+       "page": 31
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 3.949,
+     "loss_error_frac": -0.549,
+     "loss_matched": {
+      "predicted_fet_c": 180.84,
+      "predicted_rise_c": 155.84,
+      "temp_error_c": 78.84,
+      "rise_error_frac": 1.013,
+      "residual_loss_w": 4.806,
+      "residual_per_fet_part_w": 1.602,
+      "total_loss_w": 9.415,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-01485",
+     "point": "sweep_5_95pct_400LFM",
+     "mode": "predicted",
+     "source": "Table 8 p.29 (thermal image background 24.6 C, Fig.27)",
+     "conditions": {
+      "vin": 36.0,
+      "idc": 26.1,
+      "i_rms": 25.2,
+      "duty": 0.95,
+      "airflow_lfm": 400.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.6,
+     "measured_fet_c": 103.0,
+     "measured_rise_c": 78.4,
+     "predicted_fet_c": 87.28,
+     "predicted_rise_c": 62.28,
+     "temp_error_c": -15.72,
+     "rise_error_frac": -0.206,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.18792000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.34800000000000036,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.18792000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.34800000000000036,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.18792000000000003,
+       "qrr_w": 0.04128,
+       "diode_w": 0.34800000000000036,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 87.28,
+      "pred_fet_tj_mean_c": 86.58,
+      "pred_fet_surface_max_c": 86.92,
+      "pred_board_max_c": 86.1,
+      "pred_fet_loss_w": 4.945,
+      "pred_part_loss_w": 5.927,
+      "pred_copper_loss_w": 0.1769,
+      "pred_total_loss_w": 6.103,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 4.6,
+      "wall_s": 4.6
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88599Q5DC: Rds(on) 25 C = 1.7 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); half-bridge block modelled as one part with 2 x Rds(on) (HS and LS conduct in different thirds of the period); theta_jb = RthJC(VIN pin) 1.1, theta_jc = top 2.1.",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 15.07 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE (not in the guide): 6*Qg*Vgs*fsw + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.6 C (used for the *rise* comparison).",
+      "source/sink counts not divisible: sink currents are only approximately equal"
+     ],
+     "measured_loss": {
+      "loss_w": 12.798,
+      "table": "efficiency_95pct_300LFM",
+      "source": {
+       "table": "Table 12",
+       "page": 32
+      },
+      "extrapolated": true,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 6.103,
+     "loss_error_frac": -0.523,
+     "loss_matched": {
+      "predicted_fet_c": 167.51,
+      "predicted_rise_c": 142.51,
+      "temp_error_c": 64.51,
+      "rise_error_frac": 0.818,
+      "residual_loss_w": 6.695,
+      "residual_per_fet_part_w": 2.2317,
+      "total_loss_w": 13.989,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    }
+   ]
+  },
+  "tida-010956": {
+   "status": "run",
+   "points": [
+    {
+     "board": "tida-010956",
+     "point": "thermal_26A",
+     "mode": "predicted",
+     "source": "Fig.3-29 p.24, stated ambient 28 C",
+     "conditions": {
+      "vin": 48,
+      "idc": null,
+      "i_rms": 26.2,
+      "duty": null,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 16
+     },
+     "ambient_used_c": 28,
+     "ambient_assumed": false,
+     "ambient_image_c": 28,
+     "measured_fet_c": 73.5,
+     "measured_rise_c": 45.5,
+     "predicted_fet_c": 46.09,
+     "predicted_rise_c": 18.09,
+     "temp_error_c": -27.41,
+     "rise_error_frac": -0.602,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "Q1": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q2": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q3": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q4": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q5": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q6": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q7": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q8": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q9": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q10": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q11": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      },
+      "Q12": {
+       "edges_w": 0.06793426795195062,
+       "qrr_w": 0.0048000000000000004,
+       "diode_w": 0.027928532380246365,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 3,
+      "hottest_fet": "Q9",
+      "pred_fet_tj_max_c": 46.09,
+      "pred_fet_tj_mean_c": 45.6,
+      "pred_fet_surface_max_c": 46.09,
+      "pred_board_max_c": 46.06,
+      "pred_fet_loss_w": 2.899,
+      "pred_part_loss_w": 2.899,
+      "pred_copper_loss_w": 0.0,
+      "pred_total_loss_w": 2.899,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 123.1,
+      "wall_s": 123.1
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET NTMTSC1D6N10MC: Rds(on) 25 C = 1.42 mohm/FET, hot factor 1.76x at 125 C (tc 0.0076/C); ASSUMPTION: theta_jb 0.5 C/W (onsemi datasheet not fetched); Qrr 100 nC assumed.",
+      "Per-part RMS current I_phase/sqrt(2)/n_parallel = 9.26 A (sinusoidal FOC)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate drivers not modelled.",
+      "Copper sim not run (DC-link current not documented for this board).",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient stated in the source: 28 C."
+     ]
+    }
+   ]
+  },
+  "tida-00774": {
+   "status": "run",
+   "points": [
+    {
+     "board": "tida-00774",
+     "point": "load_100pct_no_hs",
+     "mode": "predicted",
+     "source": "Table 5 p.28, Figure 32",
+     "conditions": {
+      "vin": 18,
+      "idc": 38,
+      "i_rms": 33,
+      "duty": 1.0,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 25.7,
+     "measured_fet_c": 87.9,
+     "measured_rise_c": 62.2,
+     "predicted_fet_c": 66.24,
+     "predicted_rise_c": 41.24,
+     "temp_error_c": -21.66,
+     "rise_error_frac": -0.337,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U4": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U6": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      },
+      "U7": {
+       "edges_w": 0.0,
+       "qrr_w": 0.0,
+       "diode_w": 0.0,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U2",
+      "pred_fet_tj_max_c": 66.24,
+      "pred_fet_tj_mean_c": 65.03,
+      "pred_fet_surface_max_c": 66.17,
+      "pred_board_max_c": 69.33,
+      "pred_fet_loss_w": 1.23,
+      "pred_part_loss_w": 2.352,
+      "pred_copper_loss_w": 1.7854,
+      "pred_total_loss_w": 4.137,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 12.2,
+      "wall_s": 12.2
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88584Q5DC: Rds(on) 25 C = 0.68 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); 2 blocks in parallel per phase; each block = 2 FETs (HS+LS).",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 10.97 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE: 12*Qg(137 nC)*12 V*20 kHz + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 25.7 C (used for the *rise* comparison)."
+     ],
+     "measured_loss": {
+      "loss_w": 8.101,
+      "table": "efficiency_100pct_no_hs",
+      "source": {
+       "table": "Table 9",
+       "page": 31
+      },
+      "extrapolated": false,
+      "exact_table_match": true
+     },
+     "predicted_loss_w": 4.137,
+     "loss_error_frac": -0.489,
+     "loss_matched": {
+      "predicted_fet_c": 104.58,
+      "predicted_rise_c": 79.58,
+      "temp_error_c": 16.68,
+      "rise_error_frac": 0.279,
+      "residual_loss_w": 3.964,
+      "residual_per_fet_part_w": 0.6607,
+      "total_loss_w": 8.555,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    },
+    {
+     "board": "tida-00774",
+     "point": "load_90pct_no_hs",
+     "mode": "predicted",
+     "source": "Table 6 p.29, Figure 34",
+     "conditions": {
+      "vin": 18,
+      "idc": 33,
+      "i_rms": 31.8,
+      "duty": 0.9,
+      "airflow_lfm": 0.0,
+      "pwm_khz": 20.0
+     },
+     "ambient_used_c": 25.0,
+     "ambient_assumed": true,
+     "ambient_image_c": 24.8,
+     "measured_fet_c": 88.9,
+     "measured_rise_c": 64.1,
+     "predicted_fet_c": 87.58,
+     "predicted_rise_c": 62.58,
+     "temp_error_c": -1.32,
+     "rise_error_frac": -0.024,
+     "tolerance_rise_frac": 0.3,
+     "model_breakdown_w": {
+      "U1": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      },
+      "U2": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      },
+      "U3": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      },
+      "U4": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      },
+      "U6": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      },
+      "U7": {
+       "edges_w": 0.05940000000000001,
+       "qrr_w": 0.00204,
+       "diode_w": 0.43999999999999995,
+       "residual_w": 0.0
+      }
+     },
+     "result": {
+      "ok": true,
+      "converged": true,
+      "iterations": 6,
+      "hottest_fet": "U7",
+      "pred_fet_tj_max_c": 87.58,
+      "pred_fet_tj_mean_c": 87.02,
+      "pred_fet_surface_max_c": 87.46,
+      "pred_board_max_c": 87.2,
+      "pred_fet_loss_w": 4.039,
+      "pred_part_loss_w": 4.984,
+      "pred_copper_loss_w": 1.4526,
+      "pred_total_loss_w": 6.436,
+      "sims_failed": [],
+      "sims_skipped": {},
+      "runtime_s": 13.7,
+      "wall_s": 13.7
+     },
+     "assumptions": [
+      "Stack-up and copper weights from benchmark.json (converted layout lacks them).",
+      "FET CSD88584Q5DC: Rds(on) 25 C = 0.68 mohm/FET, hot factor 1.60x at 120 C (tc 0.0063/C); 2 blocks in parallel per phase; each block = 2 FETs (HS+LS).",
+      "Per-part RMS current I_dc/sqrt(3)/n_parallel = 9.53 A (trapezoidal 6-step)",
+      "Non-conduction FET loss is an estimate (edge time 60 ns, Vsd 0.8 V, datasheet Qrr); zero at 100 % duty on 6-step boards.",
+      "Gate driver: ESTIMATE: 12*Qg(137 nC)*12 V*20 kHz + quiescent.",
+      "Copper: DC input applied at bulk-capacitor pads; load at HS drain pads, return via shunt pads.",
+      "Horizontal board, still air unless airflow stated, no heat sink, no cables, no enclosure.",
+      "Predicted value is the hottest FET junction temperature (Heat); measured is a thermal-image package-top surface temperature.",
+      "Ambient NOT documented: 25 C assumed; the thermal-image background was 24.8 C (used for the *rise* comparison)."
+     ],
+     "measured_loss": {
+      "loss_w": 8.649,
+      "table": "efficiency_85pct_no_hs",
+      "source": {
+       "table": "Table 10",
+       "page": 31
+      },
+      "extrapolated": true,
+      "exact_table_match": false
+     },
+     "predicted_loss_w": 6.436,
+     "loss_error_frac": -0.256,
+     "loss_matched": {
+      "predicted_fet_c": 108.42,
+      "predicted_rise_c": 83.42,
+      "temp_error_c": 19.52,
+      "rise_error_frac": 0.301,
+      "residual_loss_w": 2.213,
+      "residual_per_fet_part_w": 0.3688,
+      "total_loss_w": 8.824,
+      "note": "diagnostic: unexplained loss (measured - modelled) added to the FETs; shows how much of the miss is loss vs heat transfer"
+     }
+    }
+   ]
+  }
+ }
+}

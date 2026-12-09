@@ -1,32 +1,37 @@
 # boardsim journal
 
-## ⏸ Paused here (where we left off) — resumed 5:00 a.m. Eastern, Dec 9
+## ✅ Status (end of Dec 9 run) — read this first
 
-Paused at your request. All work is committed and pushed to `board-sim` on your fork.
+The full suite described in VISION.md is built: six simulations, KiCad import, coupled
+runner, CLI, MCP server, Dockerfile, benchmark scoreboard. Fast tests: 252+ pass. Scoreboard:
+`benchmarks/RESULTS.md` (regenerate with `python -m boardsim.benchmarks_report --fast`).
 
-**Resolved:** the TI design files were removed from GitHub by force-pushing `board-sim`
-(history after the first scaffold commit squashed into one commit). They're kept locally only,
-gitignored, for private benchmarking; `benchmarks/system/tools/fetch_and_convert.sh`
-regenerates them on a fresh machine. GitHub may keep the old commits reachable by direct
-link for a while; GitHub support can purge them if needed.
+| Simulation | Benchmark cases | Pass | Typical error vs known answer |
+|---|---|---|---|
+| Power | 13 | 100% | < 0.1% |
+| Circuit | 26 + reference suites | 100% | ~0%; ngspice suite 42/49, Xyce subset 51/73 |
+| Copper | 14 | 100% | 0.4% (worst 2.6%) |
+| Heat | 14 | 100% | 0.06% hand-calculated; **−14% vs datasheet θJA** (known bias) |
+| Firmware | 10 | 100% | exact (0 ADC steps) |
+| Case | 21 | 100% | 0.06% hand-calculated; 4.6% vs published curves |
+| **Whole board vs TI lab measurements** | 21 | **33%** | **median 38% low, worst 60% low** |
 
-**Module status**
-| Module | State |
-|---|---|
-| KiCad importer | Done, 78 tests |
-| Case (enclosure) | Done, 29 tests |
-| Measured-board research | Done: 4 usable TI benchmarks (best: TIDA-010056, TIDA-01485) |
-| Copper | Stopped mid-way: solver works (straight trace matches hand calc exactly); benchmarks unfinished |
-| Heat | Stopped mid-way: grid + solver written; `heat.py` (the `run` entry point) unfinished |
-| Circuit / Power | Stopped mid-way: ngspice runner matches ngspice-42 reference output to 3e-6; Xyce subset and power budget unfinished |
-| Firmware | Stopped early: Renode install script and first files only |
-| Phase 2 (coupled runner, CLI, MCP server, Dockerfile, scoreboard) | Not started |
+**The headline for you:** each simulation is accurate against known answers, but the
+end-to-end prediction on real TI motor-driver boards reads **too cool**: temperature rise
+2–60% low (median 38%), total board loss 40–59% low. Main reasons, in order:
+1. **Missing losses.** We model conduction loss well, but the boards also lose power to
+   switching, dead-time body-diode conduction, gate drive and shunts; TI's reports don't
+   split these out. Putting all the missing loss on the FETs over-predicts by 28–100%, so the
+   truth is in between. This is the biggest lever.
+2. Ambient temperature undocumented for three of the four boards (assumed 25 °C).
+3. Heat's known ~14% low bias.
+**Next step I'd take:** add a proper switching / dead-time loss model to Power (datasheet
+Qg, Qrr, tr/tf, dead time), then re-run the TI comparison.
 
-**To resume:** finish copper, heat, circuit/power and firmware (each agent's prompt is
-summarised in `docs/DESIGN.md`; partial files are in place), then phase 2.
-
-Decisions, discoveries, limitations and things to look at. Newest entries at the top of each
-section. "**Look at**" marks items that need your judgement.
+**Other things to look at:** Docker image never built here (no daemon); Heat is slow on real
+boards at fine grids (70×70 mm at 1.0 mm cells ≈ 8 min vs 12 s at 1.5 mm — needs profiling);
+Power has no clean way to add a fixed extra loss to a MOSFET; Renode's own test suite needs
+`dl.antmicro.com` allowed; squash `board-sim` before any upstream pull request.
 
 ## Decisions
 
@@ -110,6 +115,8 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Scoreboard + TI end-to-end done (Sonnet): `boardsim.benchmarks_report`, `benchmarks/
+  RESULTS.md`, `benchmarks/system/run_system.py` + results. See Status above.
 - Phase 2 done (Sonnet): coupled runner (`coupled.run_all`), CLI (`boardsim run/import/
   example-load`), MCP server, Dockerfile, README. 22 tests. I fixed the example board (all
   parts were stacked at (0,0) → ~1000 °C nonsense) and missing package data in built wheels.
