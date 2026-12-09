@@ -1,9 +1,40 @@
 # boardsim journal
 
+## ⏸ Paused here (where we left off)
+
+Paused at your request. All work is committed **locally** in the cloud session; the last
+commits are **not on GitHub yet** (see "Waiting on you").
+
+**Waiting on you**
+- **Force-push decision.** Six KiCad files converted from TI reference designs were briefly
+  pushed to your public fork. TI's licence may not allow redistribution. I rewrote the local
+  branch so they're in no commit (kept locally, gitignored; `benchmarks/system/tools/
+  fetch_and_convert.sh` regenerates them). Making GitHub match needs a force-push of
+  `board-sim`, which the safety check left to you. Until then local and GitHub have diverged.
+  Alternative: a normal commit deleting them (they'd stay in GitHub history).
+
+**Module status**
+| Module | State |
+|---|---|
+| KiCad importer | Done, 78 tests |
+| Case (enclosure) | Done, 29 tests |
+| Measured-board research | Done: 4 usable TI benchmarks (best: TIDA-010056, TIDA-01485) |
+| Copper | Stopped mid-way: solver works (straight trace matches hand calc exactly); benchmarks unfinished |
+| Heat | Stopped mid-way: grid + solver written; `heat.py` (the `run` entry point) unfinished |
+| Circuit / Power | Stopped mid-way: ngspice runner matches ngspice-42 reference output to 3e-6; Xyce subset and power budget unfinished |
+| Firmware | Stopped early: Renode install script and first files only |
+| Phase 2 (coupled runner, CLI, MCP server, Dockerfile, scoreboard) | Not started |
+
+**To resume:** finish copper, heat, circuit/power and firmware (each agent's prompt is
+summarised in `docs/DESIGN.md`; partial files are in place), then phase 2.
+
 Decisions, discoveries, limitations and things to look at. Newest entries at the top of each
 section. "**Look at**" marks items that need your judgement.
 
 ## Decisions
+
+- **No STM32G4 for now (your call).** Firmware emulation uses chips Renode already models
+  (STM32G0 / F4). Matching Cuprio's exact demo is not a goal; G4 support is a later feature.
 
 - **Where the code lives.** You asked for a separate repo; I can't create GitHub repositories
   from the cloud session, so it lives on branch `board-sim` of your fork
@@ -27,8 +58,29 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Limitations / open issues
 
-(filled in as modules land)
+- **Case:** vendor datasheet pages were blocked by the network, so material values
+  (HDT, k, emissivity) are typical values from memory/search extracts, flagged "typical" in
+  `materials.py`. **Look at:** check the plastics you actually print with against their TDS.
+  No measured data exists for small 3D-printed boxes; validated against industrial cabinet
+  curves instead. Bare aluminium enclosures can read hotter inside than PETG (poor emissivity)
+  — physically real, but surprising; anodised/painted aluminium behaves as expected.
+- **KiCad importer:** pad shapes are imported as bounding boxes (round/oval pads slightly
+  over-sized for copper/heat). No netlist import yet. Details: `docs/notes/kicad.md`.
+- **Bad data in real files:** all 183 vias on the RoyalBlue54L board have a 1e-5 mm drill.
+  Imported as-is; copper/heat must treat tiny drills as missing data.
 
 ## Progress log
+
+- Measured-board research done (`benchmarks/system/`, `docs/notes/system-benchmarks.md`):
+  all six TI motor-driver layouts download without login and convert to KiCad; our importer
+  reads all six. Missing: ambient temps for three designs, heat-sink details, per-part loss
+  split, onsemi FET thermal data (onsemi.com blocked).
+- Case (enclosure) done: thermal network board → internal air → walls → outside, vents,
+  material limits. 29 tests; textbook examples within 1%, sealed-cabinet curves −10% to +5%
+  (+30% if the board lies flat), wall heat flux −8% to +19%. Optional CAD box via cadquery
+  (`pip install .[cad]`).
+- KiCad importer done: KiCad 6–10 boards, schematic fields incl. SPICE fields, value parsing.
+  78 tests pass on four real KiCad demo boards (2, 2, 4 and 8 layers). Added
+  `Board.outline_holes` (board cut-outs) to the model.
 
 - Set up branch, VISION.md, DESIGN.md (module contract), shared data model, pyproject.

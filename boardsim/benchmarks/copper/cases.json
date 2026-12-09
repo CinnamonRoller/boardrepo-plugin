@@ -1,0 +1,65 @@
+{
+  "_doc": "Copper benchmark cases. Geometry in mm, currents in A. 'expected' is the analytic or published value; 'tol_rel' the pass tolerance. Each case is executed by tests/test_copper.py; see README.md for sources.",
+  "analytic": {
+    "straight_trace": {
+      "tier": 1, "source": "R = rho*L/(w*t), rho = 1/5.8e7 ohm*m (20 degC) - definition of resistance",
+      "length_mm": 24.0, "width_mm": 1.0, "thickness_mm": 0.035, "current_a": 2.0, "temp_c": 20.0,
+      "tol_rel": 0.01
+    },
+    "straight_trace_offgrid_diagonal": {
+      "tier": 1, "source": "as straight_trace; 30 degree trace, pads not aligned to the grid",
+      "length_mm": 20.0, "width_mm": 0.8, "angle_deg": 30.0, "thickness_mm": 0.035, "current_a": 1.0,
+      "cell_mm": 0.1, "tol_rel": 0.01
+    },
+    "hot_trace": {
+      "tier": 1, "source": "R(T) = R20*(1 + 0.00393*(T-20))",
+      "length_mm": 24.0, "width_mm": 1.0, "thickness_mm": 0.035, "current_a": 2.0, "temp_c": 100.0,
+      "tol_rel": 0.01
+    },
+    "via_barrel": {
+      "tier": 1, "source": "R = rho*L/(pi*(d+t)*t), L = distance between F.Cu and B.Cu mid-planes",
+      "drill_mm": 0.3, "plating_mm": 0.025, "board_core_mm": 1.5, "thickness_mm": 0.035, "current_a": 1.0,
+      "tol_rel": 0.001
+    },
+    "parallel_traces": {
+      "tier": 1, "source": "R = R1*R2/(R1+R2); current divides as conductance (w1:w2)",
+      "length_mm": 20.0, "widths_mm": [1.0, 0.5], "spacing_mm": 3.0, "thickness_mm": 0.035,
+      "current_a": 3.0, "cell_mm": 0.125, "tol_rel": 0.01
+    },
+    "l_corner": {
+      "tier": 1, "source": "corner square of an L bend = 0.559 squares (conformal mapping; e.g. A. Hastings, The Art of Analog Layout, 2nd ed., 2006, resistor corner correction ~0.56 sq)",
+      "arm_mm": 10.0, "width_mm": 1.0, "expected_corner_squares": 0.559, "cells_mm": [0.2, 0.1, 0.05, 0.025],
+      "tol_abs_squares_finest": 0.005
+    },
+    "disc_spreading": {
+      "tier": 1, "source": "R = ln(r2/r1)/(2*pi*sigma*t): radial conduction in a uniform sheet (e.g. any EM text; Ramo/Whinnery/Van Duzer)",
+      "r1_mm": 1.0, "r2_mm": 10.0, "cells_mm": [0.4, 0.2, 0.1, 0.05], "tol_rel_at_0p1": 0.01
+    },
+    "via_array_split": {
+      "tier": 1, "source": "parallel conductances: I_k = I*G_k/sum(G); by symmetry equal for identical vias",
+      "drills_mm": [0.2, 0.3, 0.4, 0.6], "plating_mm": 0.025, "tol_rel": 0.002
+    }
+  },
+  "reference": {
+    "ipc2221": {
+      "tier": 3, "source": "IPC-2221 eq. I = k*dT^0.44*A^0.725 (k=0.048 ext / 0.024 int, A in mil^2). Published example: Advanced Circuits (4pcb.com) trace-width calculator defaults - 1 A, 1 oz (1.378 mil), 10 degC rise -> internal 30.7 mil, external 11.8 mil.",
+      "cases": [
+        {"current_a": 1.0, "thickness_mil": 1.378, "temp_rise_c": 10.0, "internal": false, "width_mil": 11.8},
+        {"current_a": 1.0, "thickness_mil": 1.378, "temp_rise_c": 10.0, "internal": true,  "width_mil": 30.7}
+      ],
+      "tol_rel": 0.01
+    },
+    "ipc2152_fit": {
+      "tier": 3, "source": "smps.us 'Calculation of PCB trace width based on IPC-2152': Ac = (117.555*dT^-0.913 + 1.15) * I^(0.84*dT^-0.108 + 1.159); worked example 10 A, 20 degC -> 513.1 mil^2 (fit) vs 500 mil^2 read from IPC-2152 Fig. 5-2.",
+      "cases": [
+        {"current_a": 10.0, "temp_rise_c": 20.0, "area_mil2_fit": 513.1, "area_mil2_chart": 500.0}
+      ],
+      "tol_rel_fit": 0.001,
+      "tol_rel_chart": 0.03
+    }
+  },
+  "performance": {
+    "board": "synthetic 100 x 100 mm 4-layer, see perf_board.py",
+    "cell_mm": 0.2, "target_s": 10.0
+  }
+}

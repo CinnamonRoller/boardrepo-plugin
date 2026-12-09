@@ -1,0 +1,46 @@
+{
+ "chip": "STM32G071RB",
+ "vref": 3.3,
+ "rows": [
+  {
+   "v_adc": 0.0,
+   "expected_code": 0,
+   "renode_code": 0
+  },
+  {
+   "v_adc": 0.05,
+   "expected_code": 62,
+   "renode_code": 62
+  },
+  {
+   "v_adc": 0.6,
+   "expected_code": 745,
+   "renode_code": 745
+  },
+  {
+   "v_adc": 1.2,
+   "expected_code": 1489,
+   "renode_code": 1489
+  },
+  {
+   "v_adc": 1.65,
+   "expected_code": 2048,
+   "renode_code": 2048
+  },
+  {
+   "v_adc": 2.181818,
+   "expected_code": 2707,
+   "renode_code": 2707
+  },
+  {
+   "v_adc": 2.75,
+   "expected_code": 3412,
+   "renode_code": 3412
+  },
+  {
+   "v_adc": 3.2996,
+   "expected_code": 4095,
+   "renode_code": 4095
+  }
+ ]
+}

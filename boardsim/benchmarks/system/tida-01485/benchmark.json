@@ -1,0 +1,772 @@
+{
+ "schema": "boardsim.system_benchmark/1",
+ "page_convention": "page = printed page number of the design guide (equals the PDF page index for these documents)",
+ "id": "tida-01485",
+ "title": "TIDA-01485: 36 V/1 kW, 99 % efficient, 18 cm2 (50x36 mm) 3-phase BLDC power stage (DRV8323R + 3x CSD88599Q5DC)",
+ "rank": 2,
+ "simulatability": {
+  "layout_geometry": "yes - converted Altium layout (4 Cu layers)",
+  "stackup": "yes - fab drawing TIDRSH6 p.11 (2 oz all layers, 1.6 mm, FR-4 High Tg)",
+  "measurement_definition": "good for no-heat-sink cases (0 LFM and 300/400/500 LFM airflow) with loss tables at 0 and 300 LFM; heat-sink cases need an unknown pin-fin heat sink model",
+  "gaps": [
+   "ambient not stated (thermal-image background 24.6 C, 27.2 C)",
+   "heat sink part number/thermal resistance and interface material not given",
+   "airflow direction relative to board not given"
+  ],
+  "verdict": "very good second benchmark; the airflow sweep (LFM) tests the convection model"
+ },
+ "sources": {
+  "design_guide": {
+   "doc_id": "TIDUDE5",
+   "revision": "August 2017",
+   "title": "36-V/1-kW, 99% Efficient, 18-cm2 Power Stage Reference Design for Three-Phase BLDC Motors",
+   "url": "https://www.ti.com/lit/pdf/tidude5",
+   "sha256_as_fetched": "ae2338ebe6895bfc020130dbb43ef8e9a21b83379611f73eaea05391dcc60ba0",
+   "pages": 47,
+   "accessed": "2026-12-09"
+  },
+  "tool_page": "https://www.ti.com/tool/TIDA-01485",
+  "design_files": [
+   {
+    "doc_id": "TIDRSH7",
+    "url": "https://www.ti.com/lit/zip/tidrsh7",
+    "kind": "Altium Designer project incl. .PcbDoc ('CAD/CAE symbol' on the TI tool page)",
+    "login_required": false,
+    "sha256_as_fetched": "47b604e9088ce073c57a3abef5a7ba84fa055367e2f9248a35aefa6025199379"
+   },
+   {
+    "doc_id": "TIDRSH6",
+    "url": "https://www.ti.com/lit/pdf/tidrsh6",
+    "kind": "PCB layer plots + fab drawing",
+    "login_required": false,
+    "sha256_as_fetched": "abcd03a0b9fe2c704608123535bb93c95adef80e243af97013fa6d559d0f18c1"
+   },
+   {
+    "doc_id": "TIDCDS4",
+    "url": "https://www.ti.com/lit/zip/tidcds4",
+    "kind": "Gerber",
+    "login_required": true
+   }
+  ],
+  "datasheets": [
+   {
+    "part": "CSD88599Q5DC",
+    "datasheet_url": "https://www.ti.com/lit/ds/symlink/csd88599q5dc.pdf",
+    "manufacturer": "TI",
+    "description": "60 V NexFET power block, half bridge in 5x6 mm DualCool SON",
+    "rds_on_mohm": {
+     "VGS=10V,25C_typ": 1.7,
+     "VGS=10V,25C_max": 2.1,
+     "VGS=4.5V,25C_typ": 2.5,
+     "note": "per FET"
+    },
+    "thermal": {
+     "RthJA_min_Cu_C_per_W": 125,
+     "RthJA_max_Cu_1in2_2oz_C_per_W": 50,
+     "RthJC_top_C_per_W": 2.1,
+     "RthJC_VIN_pin_C_per_W": 1.1
+    },
+    "gate_charge_nC": {
+     "Qg_10V_typ": 43,
+     "Qgd_typ": 7.0
+    },
+    "Qrr_nC": 172
+   },
+   {
+    "part": "DRV8323RSRGZR",
+    "datasheet_url": "https://www.ti.com/lit/ds/symlink/drv8323.pdf",
+    "manufacturer": "TI",
+    "description": "3-phase smart gate driver with buck, VQFN-48 RGZ",
+    "thermal": {
+     "RthJA_C_per_W": 26.6,
+     "RthJC_top_C_per_W": 13.9,
+     "RthJB_C_per_W": 9.2,
+     "psiJB_C_per_W": 9.1,
+     "RthJC_bot_C_per_W": 2.0
+    }
+   }
+  ]
+ },
+ "board": {
+  "dimensions_mm": [
+   50,
+   36
+  ],
+  "cad_edge_bbox_mm": [
+   36.05,
+   50.05
+  ],
+  "copper_layers": 4,
+  "stackup": {
+   "source": "fab drawing TIDRSH6 p.11 'Layer Stack Up Detail for TIDA-01485-E1'",
+   "finished_thickness_mm": 1.6,
+   "material": "FR-4 High Tg",
+   "layers": [
+    {
+     "name": "Top Layer",
+     "cu_um": 70
+    },
+    {
+     "name": "GND",
+     "cu_um": 70
+    },
+    {
+     "name": "PWR",
+     "cu_um": 70
+    },
+    {
+     "name": "Bottom Layer",
+     "cu_um": 70
+    }
+   ],
+   "dielectric_thicknesses": "not given on the drawing; assume symmetric ~0.4/0.5/0.4 mm (1.6 mm total)",
+   "note": "the Altium layer stack inside the .PcbDoc is a stale template (1.4 mil Cu, 59.2/5/10 mil dielectrics) and contradicts the fab drawing - ignore it"
+  },
+  "copper_weight_oz": "2 oz all layers (TIDUDE5 Table 1 p.3; fab drawing)",
+  "key_parts": [
+   {
+    "refs": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "part": "CSD88599Q5DC (one half-bridge per phase)",
+    "footprint": "DMM0022A",
+    "positions_mm": {
+     "U1": [
+      29.9,
+      11.69
+     ],
+     "U2": [
+      22.25,
+      11.76
+     ],
+     "U3": [
+      14.56,
+      11.74
+     ]
+    },
+    "side": "top"
+   },
+   {
+    "refs": [
+     "U8"
+    ],
+    "part": "DRV8323RSRGZR",
+    "positions_mm": {
+     "U8": [
+      25.4,
+      29.65
+     ]
+    }
+   },
+   {
+    "refs": [
+     "R13",
+     "R15"
+    ],
+    "part": "CSNL2512FT2L00 (2512 current shunts)",
+    "side": "bottom",
+    "positions_mm": {
+     "R13": [
+      10.52,
+      20.04
+     ],
+     "R15": [
+      10.52,
+      16.28
+     ]
+    }
+   },
+   {
+    "refs": [
+     "U10"
+    ],
+    "part": "LMT87 temperature sensor",
+    "side": "bottom",
+    "positions_mm": {
+     "U10": [
+      34.01,
+      9.89
+     ]
+    }
+   }
+  ],
+  "position_convention": "x_mm,y_mm relative to the top-left of the Edge.Cuts bounding box of the converted .kicad_pcb, +y downward (KiCad convention)"
+ },
+ "test_setup": {
+  "source": "TIDUDE5 section 3.2.3-3.2.4 (pp.25-32)",
+  "load": "BLDC motor + dynamometer load (Figure 15)",
+  "control": "sensored trapezoidal",
+  "vin_V": 36,
+  "pwm_frequency_kHz": 20,
+  "duty_cycles": [
+   "100 %",
+   "95 %"
+  ],
+  "cooling": "with/without top-side pin-fin heat sink (Figure 30, part not specified), 0-500 LFM airflow",
+  "ambient_C": null,
+  "ambient_note": "not stated; thermal-image off-board spots 24.6 C (Fig.27) and 27.2 C (Fig.31)",
+  "duration": "10 min continuous running"
+ },
+ "measurements": [
+  {
+   "id": "load_sweep_summary",
+   "conditions": {
+    "vin_V": 36
+   },
+   "results": {
+    "columns": [
+     "idc_A",
+     "i_winding_rms_A",
+     "p_in_W",
+     "max_fet_temp_C",
+     "duty",
+     "airflow_LFM",
+     "heat_sink"
+    ],
+    "rows": [
+     [
+      19.4,
+      17.4,
+      698.0,
+      90.0,
+      1.0,
+      0,
+      false
+     ],
+     [
+      24.8,
+      22.6,
+      892.8,
+      89.0,
+      1.0,
+      300,
+      false
+     ],
+     [
+      26.6,
+      24.4,
+      957.6,
+      90.4,
+      1.0,
+      400,
+      false
+     ],
+     [
+      28.0,
+      25.7,
+      1008.0,
+      93.0,
+      1.0,
+      500,
+      false
+     ],
+     [
+      19.3,
+      18.6,
+      693.0,
+      102.0,
+      0.95,
+      0,
+      false
+     ],
+     [
+      26.1,
+      25.2,
+      939.0,
+      103.0,
+      0.95,
+      400,
+      false
+     ],
+     [
+      30.1,
+      27.1,
+      1085,
+      107.0,
+      1.0,
+      0,
+      true
+     ],
+     [
+      30.0,
+      27.1,
+      1080,
+      84.0,
+      1.0,
+      100,
+      true
+     ],
+     [
+      26.2,
+      25.3,
+      942.7,
+      99.0,
+      0.95,
+      0,
+      true
+     ],
+     [
+      28.5,
+      27.5,
+      1024.7,
+      81.0,
+      0.95,
+      100,
+      true
+     ],
+     [
+      28.5,
+      27.5,
+      1024.7,
+      70.2,
+      0.95,
+      200,
+      true
+     ]
+    ]
+   },
+   "source": {
+    "table": "Table 8",
+    "page": 29,
+    "figures": "Figures 32-35 (pp.29-30) plot the same data"
+   }
+  },
+  {
+   "id": "load_100pct_no_hs",
+   "conditions": {
+    "vin_V": 36,
+    "idc_A": 19.4,
+    "i_winding_rms_A": 17.4,
+    "duty": 1.0,
+    "p_in_W": 698,
+    "airflow_LFM": 0
+   },
+   "results": {
+    "max_fet_temp_C": 88.0,
+    "image_spot_temps_C": {
+     "hottest FET": 88.0,
+     "second FET": 78.7,
+     "MCU area": 40.2,
+     "off-board": 24.6
+    }
+   },
+   "source": {
+    "table": "Table 5",
+    "page": 25,
+    "figure": "Figure 27 (p.26)"
+   }
+  },
+  {
+   "id": "load_95pct_no_hs",
+   "conditions": {
+    "vin_V": 36,
+    "idc_A": 19.3,
+    "i_winding_rms_A": 18.6,
+    "duty": 0.95,
+    "p_in_W": 695,
+    "airflow_LFM": 0
+   },
+   "results": {
+    "max_fet_temp_C": 102.0
+   },
+   "source": {
+    "table": "Table 6",
+    "page": 26,
+    "figure": "Figure 29 (p.27)"
+   }
+  },
+  {
+   "id": "load_95pct_heatsink",
+   "conditions": {
+    "vin_V": 36,
+    "idc_A": 26.2,
+    "i_winding_rms_A": 25.3,
+    "duty": 0.95,
+    "p_in_W": 943,
+    "airflow_LFM": 0,
+    "heat_sink": "top-side pin-fin (Figure 30), unspecified"
+   },
+   "results": {
+    "max_fet_temp_C": 98.0,
+    "image_spot_temps_C": {
+     "hottest": 97.5,
+     "heat sink": 84.5,
+     "board": 75.8,
+     "off-board": 27.2
+    }
+   },
+   "source": {
+    "table": "Table 7",
+    "page": 28,
+    "figure": "Figure 31 (p.28)"
+   }
+  },
+  {
+   "id": "efficiency_100pct_0LFM",
+   "conditions": {
+    "duty": 1.0,
+    "airflow_LFM": 0,
+    "heat_sink": false
+   },
+   "results": {
+    "columns": [
+     "vin_V",
+     "iin_A",
+     "i_winding_rms_A",
+     "p_in_W",
+     "p_out_W",
+     "efficiency_pct",
+     "loss_W"
+    ],
+    "rows": [
+     [
+      36.11,
+      2.53,
+      2.12,
+      91.44,
+      90.99,
+      99.51,
+      0.45
+     ],
+     [
+      35.95,
+      7.1,
+      5.99,
+      255.32,
+      254.46,
+      99.66,
+      0.86
+     ],
+     [
+      35.91,
+      11.77,
+      10.13,
+      422.76,
+      420.81,
+      99.54,
+      1.95
+     ],
+     [
+      35.92,
+      16.34,
+      14.31,
+      586.91,
+      582.81,
+      99.3,
+      4.1
+     ],
+     [
+      35.81,
+      20.83,
+      18.57,
+      745.8,
+      739.1,
+      99.1,
+      6.7
+     ],
+     [
+      35.75,
+      25.33,
+      22.87,
+      905.51,
+      895.15,
+      98.86,
+      10.36
+     ]
+    ]
+   },
+   "source": {
+    "table": "Table 9",
+    "page": 31
+   }
+  },
+  {
+   "id": "efficiency_95pct_0LFM",
+   "conditions": {
+    "duty": 0.95,
+    "airflow_LFM": 0,
+    "heat_sink": false
+   },
+   "results": {
+    "columns": [
+     "vin_V",
+     "iin_A",
+     "i_winding_rms_A",
+     "p_in_W",
+     "p_out_W",
+     "efficiency_pct",
+     "loss_W"
+    ],
+    "rows": [
+     [
+      36.06,
+      2.21,
+      1.93,
+      79.72,
+      79.03,
+      99.14,
+      0.69
+     ],
+     [
+      35.9,
+      6.65,
+      5.85,
+      238.76,
+      237.51,
+      99.48,
+      1.25
+     ],
+     [
+      35.84,
+      11.12,
+      10.04,
+      398.66,
+      396.08,
+      99.35,
+      2.58
+     ],
+     [
+      35.97,
+      15.48,
+      14.25,
+      556.81,
+      551.6,
+      99.06,
+      5.21
+     ],
+     [
+      35.99,
+      19.76,
+      18.53,
+      711.37,
+      702.68,
+      98.78,
+      8.69
+     ],
+     [
+      36.02,
+      24.0,
+      22.86,
+      864.37,
+      851.69,
+      98.53,
+      12.68
+     ]
+    ]
+   },
+   "source": {
+    "table": "Table 10",
+    "page": 31
+   }
+  },
+  {
+   "id": "efficiency_100pct_300LFM",
+   "conditions": {
+    "duty": 1.0,
+    "airflow_LFM": 300,
+    "heat_sink": false
+   },
+   "results": {
+    "columns": [
+     "vin_V",
+     "iin_A",
+     "i_winding_rms_A",
+     "p_in_W",
+     "p_out_W",
+     "efficiency_pct",
+     "loss_W"
+    ],
+    "rows": [
+     [
+      36.19,
+      2.35,
+      1.95,
+      85.12,
+      84.69,
+      99.49,
+      0.43
+     ],
+     [
+      35.75,
+      7.02,
+      5.89,
+      251.02,
+      250.26,
+      99.7,
+      0.76
+     ],
+     [
+      35.95,
+      11.85,
+      10.08,
+      426.11,
+      424.5,
+      99.62,
+      1.61
+     ],
+     [
+      35.96,
+      16.62,
+      14.3,
+      597.5,
+      594.17,
+      99.44,
+      3.33
+     ],
+     [
+      36.0,
+      21.35,
+      18.56,
+      768.51,
+      763.08,
+      99.29,
+      5.43
+     ],
+     [
+      35.88,
+      26.06,
+      22.91,
+      935.3,
+      927.18,
+      99.13,
+      8.12
+     ],
+     [
+      35.88,
+      28.45,
+      25.4,
+      1020.54,
+      1010.78,
+      99.04,
+      9.76
+     ]
+    ]
+   },
+   "source": {
+    "table": "Table 11",
+    "page": 32
+   }
+  },
+  {
+   "id": "efficiency_95pct_300LFM",
+   "conditions": {
+    "duty": 0.95,
+    "airflow_LFM": 300,
+    "heat_sink": false
+   },
+   "results": {
+    "columns": [
+     "vin_V",
+     "iin_A",
+     "i_winding_rms_A",
+     "p_in_W",
+     "p_out_W",
+     "efficiency_pct",
+     "loss_W"
+    ],
+    "rows": [
+     [
+      36.16,
+      2.07,
+      1.81,
+      74.77,
+      74.1,
+      99.11,
+      0.67
+     ],
+     [
+      36.04,
+      6.59,
+      5.8,
+      237.45,
+      236.29,
+      99.51,
+      1.16
+     ],
+     [
+      36.02,
+      11.08,
+      10.02,
+      399.27,
+      397.02,
+      99.43,
+      2.26
+     ],
+     [
+      36.0,
+      15.46,
+      14.26,
+      556.34,
+      552.22,
+      99.26,
+      4.12
+     ],
+     [
+      35.94,
+      19.73,
+      18.57,
+      708.96,
+      702.0,
+      99.02,
+      6.96
+     ],
+     [
+      35.9,
+      24.07,
+      22.89,
+      864.2,
+      853.33,
+      98.74,
+      10.87
+     ],
+     [
+      35.98,
+      26.13,
+      25.13,
+      940.3,
+      927.55,
+      98.64,
+      12.74
+     ]
+    ]
+   },
+   "source": {
+    "table": "Table 12",
+    "page": 32
+   }
+  }
+ ],
+ "sanity_check": "Interpolating Table 9, 17.4 A RMS at 100 % duty -> ~5.5 W total loss on a 18 cm2 board -> 88-90 C hotspot at ~25 C ambient; i.e. ~12 K/W effective board-to-air resistance for a 50x36 mm 2 oz board, plausible for natural convection (h ~ 10-15 W/m2K over 2x18 cm2 plus cables).",
+ "simulation_assumptions_needed": [
+  "Trapezoidal 120-degree block commutation: each half-bridge conducts 2/3 of the electrical period; at any time two FET positions (one HS, one LS of different legs) carry the DC-link current. RMS winding current = sqrt(2/3) x flat-top current for ideal trapezoids.",
+  "At 100 % duty the FETs do not PWM-switch (only commutation edges) -> losses ~ conduction only; at <100 % duty add PWM switching loss + body-diode/synchronous freewheeling loss on the complementary FET (dead time). Switching loss must be estimated (e.g. 0.5*V*I*(tr+tf)*fsw + Qrr*V*fsw + Coss loss) - not measured separately.",
+  "Rds(on) temperature coefficient from the datasheet normalized-RDS(on) curve (couple Heat <-> Power).",
+  "Measured 'inverter loss' = DC input power - inverter output power (power analyzer); it lumps FETs, shunts, PCB copper, gate driver, bias supplies, MCU, capacitors ESR. Compare total, not per-part.",
+  "Thermal-camera 'maximum FET temperature' is a package-top surface temperature (emissivity setting unknown unless stated), not junction temperature; compare with simulated case-top temperature or add psiJT.",
+  "Ambient = lab air; boundary condition = natural convection + radiation on both faces unless airflow stated; board orientation not stated (photos suggest horizontal on a bench) - assume horizontal.",
+  "Heavy motor/supply cables (likely AWG 10-12) are attached to the power pads and act as heat sinks; not modelled in the PCB file - a source of error of several C.",
+  "Airflow in LFM converted to a forced-convection h (flat-plate correlation, flow direction unknown - assume along the long side).",
+  "Heat-sink cases need a pin-fin heat sink model (size estimate from Figure 30 photo, approx. board-sized footprint) + TIM; treat as low-confidence."
+ ],
+ "data_quality_notes": [
+  "Table 5 / text say 88 C, Table 8 says 90.0 C for the same 17.4 A, 0 LFM point.",
+  "Heading in Table 8 says 'TESTING WITHOUT HEAT SINK AT DUTY CYCLE = 1' above the with-heat-sink rows (copy-paste); the TEST CONDITION column is authoritative.",
+  "Loss at 0 LFM (Table 9) vs 300 LFM (Table 11) differs by ~20 % at the same current - temperature-dependent Rds(on), i.e. useful for coupled power<->heat validation."
+ ],
+ "design_files": {
+  "file": "design/TIDA-01485.kicad_pcb.gz",
+  "format": "KiCad 7 .kicad_pcb (gzip)",
+  "converted_from": "TIDA-01485-PCBDesignFiles/TIDA-01485.PcbDoc from TIDRSH7.zip",
+  "converter": "KiCad 7.0.11 pcbnew Altium importer via tools/convert_altium.py",
+  "loads_with_boardsim_io_kicad_load_pcb": true,
+  "no_3d_models": true,
+  "license": "TI 'Important Notice for TI Design Information and Resources' (shipped in every zip): use, copy and modify ONLY in connection with developing applications that include the TI products in the design; no other licence granted; provided AS IS. Redistribution in a public repository is not explicitly permitted - decide before committing design/*.kicad_pcb.gz (they can be regenerated with tools/fetch_and_convert.sh).",
+  "conversion_notes": [
+   "4 Cu layers, 109 footprints, 58 zones (48 filled + 10 keepouts)",
+   "stack-up not carried over (see board.stackup)",
+   "1 Altium dimension object ignored"
+  ]
+ }
+}

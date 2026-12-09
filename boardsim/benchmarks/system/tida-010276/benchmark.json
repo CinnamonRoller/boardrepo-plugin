@@ -1,0 +1,433 @@
+{
+ "schema": "boardsim.system_benchmark/1",
+ "page_convention": "page = printed page number of the design guide (equals the PDF page index for these documents)",
+ "id": "tida-010276",
+ "title": "TIDA-010276: 36 V, 50 A three-phase GaN inverter (6x LMG3100R017) for BLDC",
+ "rank": 5,
+ "simulatability": {
+  "layout_geometry": "yes - converted Altium layout (4 Cu layers) + public Gerbers",
+  "stackup": "yes - Altium stack (4x 2 oz, 8/37.2/8 mil, ~1.63 mm)",
+  "measurement_definition": "loss-vs-current curves (natural convection, 27 C) are good for the Power sim; thermal images are at '50 A peak' with 'an external fan at a distance' -> airflow undefined",
+  "gaps": [
+   "thermal test airflow undefined",
+   "loss data only as a plot (digitized)",
+   "board size in guide (90x112 mm) disagrees with CAD outline (146.5x90.3 mm)"
+  ],
+  "verdict": "Power-sim benchmark (GaN conduction vs switching loss over 20/40/80 kHz); thermal only qualitative"
+ },
+ "sources": {
+  "design_guide": {
+   "doc_id": "TIDUF86A",
+   "revision": "Rev. A, July 2025 (orig. Jan 2025)",
+   "title": "36V 50A Three-Phase GaN Inverter Reference Design for BLDC Motor Control",
+   "url": "https://www.ti.com/lit/pdf/tiduf86a",
+   "sha256_as_fetched": "4e8d0479d4dbafbe670576c2bb7a2d7c9aca096e8707dc8b80b9692b2fdef241",
+   "pages": 27,
+   "accessed": "2026-12-09"
+  },
+  "tool_page": "https://www.ti.com/tool/TIDA-010276",
+  "design_files": [
+   {
+    "doc_id": "TIDMDT1B",
+    "url": "https://www.ti.com/lit/zip/tidmdt1b",
+    "kind": "Altium Designer project incl. .PcbDoc ('CAD/CAE symbol' on the TI tool page)",
+    "login_required": false,
+    "sha256_as_fetched": "0cb7c272c9ba9b9bec5418056f13ff3c9792ed5c415cda900043f5dec5184db3"
+   },
+   {
+    "doc_id": "TIDCGV2",
+    "url": "https://www.ti.com/lit/zip/tidcgv2",
+    "kind": "Gerber + NC drill + IPC-356",
+    "login_required": false,
+    "sha256_as_fetched": "3b455c71bf45ee73e815f4d96792176adefe3ce10cadb8acdfce129296bcf675"
+   }
+  ],
+  "datasheets": [
+   {
+    "part": "LMG3100R017",
+    "datasheet_url": "https://www.ti.com/lit/ds/symlink/lmg3100r017.pdf",
+    "manufacturer": "TI",
+    "description": "100 V 1.7 mOhm GaN FET with integrated driver, 6.5x4 mm QFN (VBE), top-side exposed die",
+    "rds_on_mohm": {
+     "25C_typ": 1.7,
+     "25C_max": 2.2
+    },
+    "thermal": {
+     "RthJA_C_per_W": 29.3,
+     "RthJC_top_C_per_W": 0.39,
+     "RthJB_C_per_W": 5.4,
+     "psiJT_C_per_W": 0.5,
+     "psiJB_C_per_W": 5.4,
+     "RthJC_bot_C_per_W": 3.1
+    },
+    "Qoss_nC_at_50V": 77,
+    "note": "no reverse recovery (GaN); third-quadrant drop ~1.5 V at 0.5 A"
+   }
+  ]
+ },
+ "board": {
+  "dimensions_mm_guide": [
+   90,
+   112
+  ],
+  "cad_edge_bbox_mm": [
+   146.53,
+   90.32
+  ],
+  "gan_area_mm": [
+   18,
+   58
+  ],
+  "copper_layers": 4,
+  "stackup": {
+   "source": "Altium layer stack in TIDA-010276.PcbDoc; guide Table 1-1 p.3 '4-layer, 2oz copper'",
+   "material": "FR-4 High Tg",
+   "layers": [
+    {
+     "name": "Top Layer",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 8
+    },
+    {
+     "name": "Signal Layer1",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric (core)",
+     "mil": 37.2
+    },
+    {
+     "name": "Signal Layer2",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 8
+    },
+    {
+     "name": "Bottom Layer",
+     "cu_um": 70
+    }
+   ],
+   "finished_thickness_mm": 1.63
+  },
+  "copper_weight_oz": "2 oz all layers",
+  "key_parts": [
+   {
+    "refs": [
+     "U3",
+     "U4",
+     "U5",
+     "U6",
+     "U7",
+     "U8"
+    ],
+    "part": "LMG3100R017",
+    "footprint": "VBE0015A (6.5x4 mm QFN)",
+    "positions_mm": {
+     "U3": [
+      90.16,
+      16.68
+     ],
+     "U4": [
+      70.36,
+      16.68
+     ],
+     "U5": [
+      51.58,
+      16.68
+     ],
+     "U6": [
+      90.16,
+      27.11
+     ],
+     "U7": [
+      70.36,
+      27.11
+     ],
+     "U8": [
+      51.47,
+      27.11
+     ]
+    },
+    "side": "top"
+   },
+   {
+    "part": "shunts",
+    "value": "0.5 mOhm DC-bus + 3x 0.5 mOhm low-side phase shunts",
+    "source": "TIDUF86A p.22"
+   },
+   {
+    "refs": [
+     "RT1"
+    ],
+    "part": "TMP6131",
+    "side": "bottom",
+    "positions_mm": {
+     "RT1": [
+      49.18,
+      29.9
+     ]
+    }
+   }
+  ],
+  "position_convention": "x_mm,y_mm relative to the top-left of the Edge.Cuts bounding box of the converted .kicad_pcb, +y downward (KiCad convention)"
+ },
+ "test_setup": {
+  "source": "TIDUF86A sections 4.3.5-4.3.6 (pp.21-24)",
+  "vin_V": 36,
+  "pwm_frequency_kHz": [
+   20,
+   40,
+   80
+  ],
+  "dead_time_ns": 16.6,
+  "control": "C2000 SVPWM / FOC, motor in current mode at 600 rpm",
+  "ambient_C": 27,
+  "cooling_efficiency_test": "no heat sink, no fan (natural convection)",
+  "cooling_thermal_test": "no heat sink, external fan at a distance (undefined airflow); plus one run with a small extruded heat sink (Fig.4-30)"
+ },
+ "measurements": [
+  {
+   "id": "board_loss_vs_current",
+   "conditions": {
+    "vin_V": 36,
+    "ambient_C": 27,
+    "cooling": "natural convection",
+    "excludes": "C2000 LaunchPad losses"
+   },
+   "results": {
+    "units": "[3-phase output current A RMS, board loss W]",
+    "accuracy": "digitized from markers, +/-0.3 W, +/-0.5 A",
+    "pwm_20kHz_dt16.6ns": [
+     [
+      3,
+      1.3
+     ],
+     [
+      6,
+      1.7
+     ],
+     [
+      9,
+      2.2
+     ],
+     [
+      13.5,
+      3.0
+     ],
+     [
+      15.5,
+      3.9
+     ],
+     [
+      19,
+      5.0
+     ],
+     [
+      21,
+      6.3
+     ],
+     [
+      23.5,
+      8.0
+     ],
+     [
+      28,
+      9.7
+     ],
+     [
+      31.5,
+      11.5
+     ]
+    ],
+    "pwm_40kHz": [
+     [
+      3,
+      2.1
+     ],
+     [
+      6,
+      2.4
+     ],
+     [
+      9,
+      3.0
+     ],
+     [
+      12,
+      3.7
+     ],
+     [
+      15,
+      4.6
+     ],
+     [
+      18,
+      6.0
+     ],
+     [
+      21,
+      7.5
+     ],
+     [
+      24,
+      9.2
+     ],
+     [
+      28,
+      11.1
+     ],
+     [
+      31,
+      13.2
+     ]
+    ],
+    "pwm_80kHz": [
+     [
+      3,
+      5.3
+     ],
+     [
+      6,
+      5.8
+     ],
+     [
+      9,
+      6.5
+     ],
+     [
+      12,
+      7.3
+     ],
+     [
+      15,
+      8.4
+     ],
+     [
+      18,
+      9.6
+     ],
+     [
+      21,
+      11.0
+     ],
+     [
+      24,
+      11.7
+     ],
+     [
+      28,
+      14.2
+     ],
+     [
+      31,
+      17.2
+     ]
+    ]
+   },
+   "source": {
+    "figure": "Figure 4-25",
+    "page": 21
+   }
+  },
+  {
+   "id": "system_efficiency_light_load",
+   "results": {
+    "20kHz_dt1us": {
+     "p_in_W": 49.8,
+     "p_out_inverter_W": 49.2,
+     "eta_inverter_pct": 98.7
+    },
+    "80kHz_dt16.6ns": {
+     "p_in_W": 48.2,
+     "p_out_inverter_W": 47.5,
+     "eta_inverter_pct": 98.5
+    }
+   },
+   "source": {
+    "table": "Table 4-3",
+    "page": 22
+   }
+  },
+  {
+   "id": "thermal_50A_peak_fan",
+   "conditions": {
+    "vin_V": 36,
+    "i_peak_A": 50,
+    "i_rms_A_if_sinusoidal": 35.4,
+    "ambient_C": 27,
+    "cooling": "external fan at a distance, no heat sink",
+    "duration_min": 10
+   },
+   "results": {
+    "max_temp_C": {
+     "20kHz": 90.6,
+     "40kHz": 99.5,
+     "80kHz": 104.5
+    },
+    "image_min_C": {
+     "20kHz": 29.1,
+     "40kHz": 30.9,
+     "80kHz": 31.0
+    },
+    "spot_Sp1_C": {
+     "20kHz": 56.2,
+     "40kHz": 97.9,
+     "80kHz": 85.6
+    },
+    "camera_emissivity": 0.95
+   },
+   "source": {
+    "figures": "Figures 4-27, 4-28, 4-29",
+    "page": 23
+   }
+  },
+  {
+   "id": "thermal_50A_peak_small_heatsink",
+   "conditions": {
+    "pwm_kHz": 80,
+    "i_peak_A": 50,
+    "ambient_C": 27,
+    "heat_sink": "small extruded aluminium heat sink over the GaN row (Fig.4-30), unspecified"
+   },
+   "results": {
+    "max_temp_C": 95.3,
+    "heat_sink_spot_C": 38.9,
+    "image_min_C": 28.6
+   },
+   "source": {
+    "figure": "Figure 4-31",
+    "page": 24
+   }
+  }
+ ],
+ "simulation_assumptions_needed": [
+  "GaN loss = I^2 Rds(on)(T) + Coss/Qoss switching loss (no Qrr) + dead-time third-quadrant loss (~1.5-2 V drop x I x 2 x t_dead x fsw); fsw dependence in Figure 4-25 isolates the switching term.",
+  "Sinusoidal SVPWM: each switch carries I_rms/sqrt(2) RMS on average.",
+  "Shunt losses: 4 x 0.5 mOhm (bus + 3 low-side) - non-negligible at 30 A.",
+  "Thermal images: airflow from the external fan is unknown -> treat thermal points as qualitative only.",
+  "The thermal-test current is '50 A peak' - assume sinusoidal => 35.4 A RMS, beyond the efficiency plot range."
+ ],
+ "data_quality_notes": [
+  "Guide Table 1-1 board specification 90 mm x 112 mm vs CAD outline bbox 146.5 x 90.3 mm (stepped outline, connector tab region) - use CAD.",
+  "Guide says efficiency sweep '20 Hz to 80 kHz' - read as 20 kHz to 80 kHz."
+ ],
+ "design_files": {
+  "file": "design/TIDA-010276.kicad_pcb.gz",
+  "format": "KiCad 7 .kicad_pcb (gzip)",
+  "converted_from": "TIDA-010276.PcbDoc from TIDMDT1B.zip",
+  "converter": "KiCad 7.0.11 pcbnew Altium importer via tools/convert_altium.py",
+  "loads_with_boardsim_io_kicad_load_pcb": true,
+  "no_3d_models": true,
+  "license": "TI 'Important Notice for TI Design Information and Resources' (shipped in every zip): use, copy and modify ONLY in connection with developing applications that include the TI products in the design; no other licence granted; provided AS IS. Redistribution in a public repository is not explicitly permitted - decide before committing design/*.kicad_pcb.gz (they can be regenerated with tools/fetch_and_convert.sh).",
+  "conversion_notes": [
+   "4 Cu layers, 276 footprints, 69 zones (61 filled + 8 keepouts)",
+   "KiCad reported integer-overflow warnings during import (geometry with an out-of-range coordinate); outline bbox 146.5x90.3 mm",
+   "stack-up not carried over (see board.stackup)"
+  ]
+ }
+}

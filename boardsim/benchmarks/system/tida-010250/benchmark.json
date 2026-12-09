@@ -1,0 +1,145 @@
+{
+ "schema": "boardsim.system_benchmark/1",
+ "page_convention": "page = printed page number of the design guide (equals the PDF page index for these documents)",
+ "id": "tida-010250",
+ "title": "TIDA-010250: 1 kW BLDC motor inverter, 230 VAC, MSPM0G1507 + UCC27712 + 6x 10 A IGBT (2-layer, 140x140 mm)",
+ "rank": 6,
+ "simulatability": {
+  "layout_geometry": "yes - converted Altium layout (2 Cu layers)",
+  "stackup": "partial - Altium: 2 layers, 1.378 mil (1 oz) Cu, 59 mil FR-4 High Tg",
+  "measurement_definition": "poor - one thermal image at 460 W load, only 'heat sink temperature is only 32 C' stated in text; hot spots are fuse and diode bridge; no ambient, no losses",
+  "gaps": [
+   "no loss/efficiency data",
+   "IGBT part number not identified in text (check BOM)",
+   "AC-mains input (bridge, PFC-less bulk) adds component types we do not model",
+   "heat sink unspecified"
+  ],
+  "verdict": "not recommended as a quantitative benchmark; kept for completeness"
+ },
+ "sources": {
+  "design_guide": {
+   "doc_id": "TIDUF31B",
+   "revision": "Rev. B, Sept 2024 (orig. May 2023)",
+   "title": "1kW BLDC Motor Inverter Reference Design",
+   "url": "https://www.ti.com/lit/pdf/tiduf31b",
+   "sha256_as_fetched": "a96dea5185372cdddbd737a1de6aa82255dbdf9804a369e32a8db48470aaf994",
+   "pages": 25,
+   "accessed": "2026-12-09"
+  },
+  "tool_page": "https://www.ti.com/tool/TIDA-010250",
+  "design_files": [
+   {
+    "doc_id": "TIDMBI9",
+    "url": "https://www.ti.com/lit/zip/tidmbi9",
+    "kind": "Altium Designer project incl. .PcbDoc ('CAD/CAE symbol' on the TI tool page)",
+    "login_required": false,
+    "sha256_as_fetched": "19d6086af7c47942dd1a8b1b4a7fb5ea5679a7b85cf367add35bf6154ea3aa02"
+   },
+   {
+    "doc_id": "TIDCGE6",
+    "url": "https://www.ti.com/lit/zip/tidcge6",
+    "kind": "Gerber",
+    "login_required": true
+   }
+  ],
+  "datasheets": []
+ },
+ "board": {
+  "dimensions_mm": [
+   140,
+   140,
+   40
+  ],
+  "cad_edge_bbox_mm": [
+   140.05,
+   140.05
+  ],
+  "copper_layers": 2,
+  "stackup": {
+   "layers": [
+    {
+     "name": "Top Layer",
+     "cu_um": 35
+    },
+    {
+     "name": "FR-4 High Tg",
+     "mil": 59.06
+    },
+    {
+     "name": "Bottom Layer",
+     "cu_um": 35
+    }
+   ],
+   "source": "Altium layer stack in .PcbDoc"
+  },
+  "key_parts": [
+   {
+    "refs": [
+     "U2",
+     "U6",
+     "U9"
+    ],
+    "part": "UCC27712DR half-bridge gate drivers"
+   },
+   {
+    "refs": [
+     "R72"
+    ],
+    "part": "WSL2512R0300FEA18 (30 mOhm shunt)"
+   },
+   {
+    "part": "6x 10 A IGBT on heat sink (part from BOM TIDMBI6, not checked)"
+   }
+  ]
+ },
+ "test_setup": {
+  "source": "TIDUF31B section 4.3.6 (p.21)",
+  "vin": "230 VAC (165-265)",
+  "pwm_frequency_kHz": 8,
+  "load_W": 460,
+  "ambient_C": null
+ },
+ "measurements": [
+  {
+   "id": "load_460W",
+   "results": {
+    "heat_sink_temp_C": 32,
+    "hottest": "fuse and diode bridge (values only in image Figure 4-16)"
+   },
+   "source": {
+    "figure": "Figure 4-16",
+    "page": 21
+   }
+  },
+  {
+   "id": "aux_buck_inductor",
+   "results": {
+    "note": "buck inductor temperature at 15 V/100 mA, 25 C ambient (Figure 4-12, image only)"
+   },
+   "source": {
+    "figure": "Figure 4-12",
+    "page": 20
+   }
+  }
+ ],
+ "simulation_assumptions_needed": [
+  "IGBT Vce(sat)/switching energies from its datasheet",
+  "bridge rectifier + fuse losses",
+  "heat sink model"
+ ],
+ "data_quality_notes": [
+  "Too little quantitative data; read Figure 4-16 spot values before use."
+ ],
+ "design_files": {
+  "file": "design/TIDA-010250.kicad_pcb.gz",
+  "format": "KiCad 7 .kicad_pcb (gzip)",
+  "converted_from": "TIDA-010250.PcbDoc from TIDMBI9.zip",
+  "converter": "KiCad 7.0.11 pcbnew Altium importer via tools/convert_altium.py",
+  "loads_with_boardsim_io_kicad_load_pcb": true,
+  "no_3d_models": true,
+  "license": "TI 'Important Notice for TI Design Information and Resources' (shipped in every zip): use, copy and modify ONLY in connection with developing applications that include the TI products in the design; no other licence granted; provided AS IS. Redistribution in a public repository is not explicitly permitted - decide before committing design/*.kicad_pcb.gz (they can be regenerated with tools/fetch_and_convert.sh).",
+  "conversion_notes": [
+   "2 Cu layers, 272 footprints, 73 zones (50 filled, 17 keepouts, 6 copper zones UNFILLED in the import - refill in KiCad before copper/heat sims)"
+  ]
+ }
+}

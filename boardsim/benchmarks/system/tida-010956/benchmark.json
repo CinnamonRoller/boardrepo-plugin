@@ -1,0 +1,339 @@
+{
+ "schema": "boardsim.system_benchmark/1",
+ "page_convention": "page = printed page number of the design guide (equals the PDF page index for these documents)",
+ "id": "tida-010956",
+ "title": "TIDA-010956: 48 V, 85 A small-form-factor 3-phase inverter (3x DRV8162L + 12x onsemi NTMTSC1D6N10MC, 8-layer)",
+ "rank": 3,
+ "simulatability": {
+  "layout_geometry": "yes - converted Altium layout (8 Cu layers, all 153 zones filled); Gerbers also public",
+  "stackup": "yes - Altium stack in the .PcbDoc (VENTEC VT-5A2)",
+  "measurement_definition": "single point but well specified: 28 C lab, 48 V, 16 kHz, 26.2 A RMS sinusoidal, no heat sink or fan, MOSFET rise 45.5 C",
+  "gaps": [
+   "no efficiency/loss measurement - losses must be computed",
+   "MOSFET thermal data (onsemi) not fetched (proxy blocked onsemi.com)",
+   "only one operating point",
+   "FOC sinusoidal (complementary PWM, switching loss matters at 48 V)"
+  ],
+  "verdict": "good full-chain test (Power must predict losses), clean ambient; 8-layer stack exercises the layered heat solver"
+ },
+ "sources": {
+  "design_guide": {
+   "doc_id": "TIDUF82B",
+   "revision": "Rev. B, May 2025 (orig. Aug 2024)",
+   "title": "48V, 85A Small Form-Factor Three-Phase Inverter Reference Design for Integrated Motor Drives",
+   "url": "https://www.ti.com/lit/pdf/tiduf82b",
+   "sha256_as_fetched": "203d035c8eca0e2bd9a009b5f708ffdf12532a7cf5e9372c222e6d68cba0642c",
+   "pages": 27,
+   "accessed": "2026-12-09"
+  },
+  "tool_page": "https://www.ti.com/tool/TIDA-010956",
+  "design_files": [
+   {
+    "doc_id": "TIDMD40A",
+    "url": "https://www.ti.com/lit/zip/tidmd40a",
+    "kind": "Altium Designer project incl. .PcbDoc ('CAD/CAE symbol' on the TI tool page)",
+    "login_required": false,
+    "sha256_as_fetched": "5fe5d9900b8f9fbd3579720197fdee57de2556437f0b809eb18b6372ad0ea4ac"
+   },
+   {
+    "doc_id": "TIDCGQ2A",
+    "url": "https://www.ti.com/lit/zip/tidcgq2a",
+    "kind": "Gerber + NC drill (8 Cu layers)",
+    "login_required": false,
+    "sha256_as_fetched": "4a791b8272377dd393d2fc735c6589094c2fefd2b70d5c0a8d76036e37fdca51"
+   },
+   {
+    "doc_id": "TIDMD38A",
+    "url": "https://www.ti.com/lit/pdf/tidmd38a",
+    "kind": "PCB layer plots",
+    "login_required": false
+   }
+  ],
+  "datasheets": [
+   {
+    "part": "NTMTSC1D6N10MCTXG",
+    "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/ntmtsc1d6n10mc-d.pdf",
+    "manufacturer": "onsemi",
+    "description": "100 V N-channel MOSFET, DFNW8 (8x8) package",
+    "rds_on_mohm": {
+     "VGS=10V,TJ=25C": 1.42,
+     "VGS=10V,TJ=125C": 2.5,
+     "source": "TIDUF82B Table 2-1 (p.6), values TI took from the onsemi datasheet"
+    },
+    "gate_charge_nC": {
+     "Qg": 106
+    },
+    "ID_A": 267,
+    "thermal": null,
+    "thermal_note": "onsemi.com was blocked by this environment's network proxy (403); RthJC/RthJA NOT fetched - fetch the datasheet before simulating"
+   },
+   {
+    "part": "DRV8162DGSR",
+    "datasheet_url": "https://www.ti.com/lit/ds/symlink/drv8162.pdf",
+    "manufacturer": "TI",
+    "description": "100 V smart half-bridge gate driver, VSSOP-20 DGS",
+    "thermal": {
+     "RthJA_C_per_W": 87.0,
+     "RthJC_top_C_per_W": 31.2,
+     "RthJB_C_per_W": 42.3,
+     "psiJB_C_per_W": 41.9
+    }
+   }
+  ]
+ },
+ "board": {
+  "dimensions_mm": [
+   98,
+   80
+  ],
+  "cad_edge_bbox_mm": [
+   98.05,
+   80.05
+  ],
+  "copper_layers": 8,
+  "stackup": {
+   "source": "Altium layer stack in TIDA-010956_PCB_Power_Stage.PcbDoc; guide Table 1-1 p.3 says 'Eight-layer, 70um copper'",
+   "material": "VENTEC VT-5A2 (er 4.2)",
+   "layers": [
+    {
+     "name": "Top Layer",
+     "cu_um": 35
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Layer 1",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Layer 2",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Mid Layer 1",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric (core)",
+     "mil": 4.0
+    },
+    {
+     "name": "Mid Layer 2",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Layer 3",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Layer 4",
+     "cu_um": 70
+    },
+    {
+     "name": "dielectric",
+     "mil": 4.2
+    },
+    {
+     "name": "Bottom Layer",
+     "cu_um": 35
+    }
+   ],
+   "finished_thickness_mm": null,
+   "note": "Altium Cu 1.378 mil outer (likely 1 oz base + plating to ~2 oz finished) / 2.756 mil inner; dielectrics sum to only ~0.74 mm, total ~1.23 mm - thickness unconfirmed (no fab drawing found); guide says 70 um (2 oz) copper"
+  },
+  "copper_weight_oz": "2 oz (guide); Altium: 1 oz outer base, 2 oz inner",
+  "key_parts": [
+   {
+    "refs": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7",
+     "Q8",
+     "Q9",
+     "Q10",
+     "Q11",
+     "Q12"
+    ],
+    "part": "NTMTSC1D6N10MCTXG (2 in parallel per switch position)",
+    "footprint": "DFNW8",
+    "positions_mm": {
+     "Q1": [
+      68.02,
+      57.29
+     ],
+     "Q2": [
+      68.02,
+      66.58
+     ],
+     "Q3": [
+      53.45,
+      57.29
+     ],
+     "Q4": [
+      53.53,
+      66.58
+     ],
+     "Q5": [
+      68.02,
+      32.33
+     ],
+     "Q6": [
+      68.02,
+      41.61
+     ],
+     "Q7": [
+      53.45,
+      32.33
+     ],
+     "Q8": [
+      53.53,
+      41.61
+     ],
+     "Q9": [
+      68.02,
+      7.33
+     ],
+     "Q10": [
+      68.02,
+      16.61
+     ],
+     "Q11": [
+      53.45,
+      7.33
+     ],
+     "Q12": [
+      53.53,
+      16.61
+     ]
+    },
+    "side": "top"
+   },
+   {
+    "refs": [
+     "U16",
+     "U17",
+     "U18"
+    ],
+    "part": "DRV8162DGSR",
+    "positions_mm": {
+     "U16": [
+      29.36,
+      62.87
+     ],
+     "U17": [
+      29.36,
+      37.91
+     ],
+     "U18": [
+      29.36,
+      12.91
+     ]
+    }
+   },
+   {
+    "part": "phase shunts",
+    "value": "0.2 mOhm (phases A,B, INA241A) and 0.3 mOhm (phase C, AMC0106M05), 8 W",
+    "source": "TIDUF82B pp.6-7"
+   },
+   {
+    "refs": [
+     "RT1"
+    ],
+    "part": "TMP6131 PCB temperature sensor",
+    "positions_mm": {
+     "RT1": [
+      54.3,
+      52.02
+     ]
+    }
+   }
+  ],
+  "position_convention": "x_mm,y_mm relative to the top-left of the Edge.Cuts bounding box of the converted .kicad_pcb, +y downward (KiCad convention)"
+ },
+ "test_setup": {
+  "source": "TIDUF82B section 3.3.5.1 (p.24)",
+  "vin_V": 48,
+  "pwm_frequency_kHz": 16,
+  "dead_time_ns": "370 default (hardware RDT), 200 shown in Fig.3-22",
+  "control": "C2000 LAUNCHXL-F280039C, sinusoidal phase currents into a low-voltage PMSM",
+  "i_phase_rms_A": 26.2,
+  "i_phase_peak_A": 37.0,
+  "ambient_C": 28,
+  "cooling": "no heat sink, no fan",
+  "duration": "not stated (steady-state thermal picture)",
+  "thermal_camera_emissivity": 0.95
+ },
+ "measurements": [
+  {
+   "id": "thermal_26A",
+   "conditions": {
+    "vin_V": 48,
+    "i_phase_rms_A": 26.2,
+    "pwm_kHz": 16,
+    "ambient_C": 28
+   },
+   "results": {
+    "mosfet_hotspot_C": 73.5,
+    "mosfet_temperature_rise_C": 45.5,
+    "camera_scale_C": [
+     26,
+     74
+    ],
+    "note": "hotspot cross-hair on a MOSFET of the left column (phase leg nearest the power input), image p.24"
+   },
+   "source": {
+    "figure": "Figure 3-29",
+    "page": 24
+   }
+  }
+ ],
+ "simulation_assumptions_needed": [
+  "Rds(on) temperature coefficient from the datasheet normalized-RDS(on) curve (couple Heat <-> Power).",
+  "Measured 'inverter loss' = DC input power - inverter output power (power analyzer); it lumps FETs, shunts, PCB copper, gate driver, bias supplies, MCU, capacitors ESR. Compare total, not per-part.",
+  "Thermal-camera 'maximum FET temperature' is a package-top surface temperature (emissivity setting unknown unless stated), not junction temperature; compare with simulated case-top temperature or add psiJT.",
+  "Ambient = lab air; boundary condition = natural convection + radiation on both faces unless airflow stated; board orientation not stated (photos suggest horizontal on a bench) - assume horizontal.",
+  "Heavy motor/supply cables (likely AWG 10-12) are attached to the power pads and act as heat sinks; not modelled in the PCB file - a source of error of several C.",
+  "Sinusoidal FOC with complementary PWM: each switch position carries I_rms/sqrt(2) RMS on average; conduction loss per paralleled pair = (I_ph_rms^2/2) * Rds_pair; switching loss from DRV8162 drive-current setting (not stated for this test) - largest uncertainty.",
+  "Motor power factor / modulation index not stated -> HS/LS split unknown; total conduction loss is independent of it to first order.",
+  "Get onsemi NTMTSC1D6N10MC RthJC (top and bottom) from onsemi before simulating."
+ ],
+ "data_quality_notes": [
+  "Guide calls the measurement a 'temperature rise of 45.5 C' = 73.5 - 28; it extrapolates to 79.5 C ambient at Tj 125 C, assuming Tcase ~ Tj."
+ ],
+ "design_files": {
+  "file": "design/TIDA-010956.kicad_pcb.gz",
+  "format": "KiCad 7 .kicad_pcb (gzip)",
+  "converted_from": "TIDA-010956_PCB_Power_Stage.PcbDoc from TIDMD40A.zip",
+  "converter": "KiCad 7.0.11 pcbnew Altium importer via tools/convert_altium.py",
+  "loads_with_boardsim_io_kicad_load_pcb": true,
+  "no_3d_models": true,
+  "license": "TI 'Important Notice for TI Design Information and Resources' (shipped in every zip): use, copy and modify ONLY in connection with developing applications that include the TI products in the design; no other licence granted; provided AS IS. Redistribution in a public repository is not explicitly permitted - decide before committing design/*.kicad_pcb.gz (they can be regenerated with tools/fetch_and_convert.sh).",
+  "conversion_notes": [
+   "8 Cu layers, 383 footprints, 153 filled zones",
+   "stack-up not carried over (see board.stackup)",
+   "outline has 43 segments (rounded corners/notches)"
+  ]
+ }
+}

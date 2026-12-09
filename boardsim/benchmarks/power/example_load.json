@@ -1,0 +1,41 @@
+{
+ "name": "full-load",
+ "ambient_c": 25,
+ "airflow_m_s": 0.0,
+ "supplies": [
+  {
+   "net": "+12V_IN",
+   "voltage_v": 12.0,
+   "ground_net": "GND",
+   "at": "J1.1",
+   "ground_at": null,
+   "current_limit_a": 5
+  }
+ ],
+ "loads": [
+  {
+   "name": "motor",
+   "source": "J2.1",
+   "sink": "J2.2",
+   "current_a": 2.0,
+   "resistance_ohm": null,
+   "power_w": null
+  },
+  {
+   "name": "aux5v",
+   "source": "+5V",
+   "sink": "GND",
+   "current_a": null,
+   "resistance_ohm": 10.0,
+   "power_w": null
+  }
+ ],
+ "overrides": {},
+ "dissipation_w": {},
+ "temperatures_c": {
+  "Q1": 75.0
+ },
+ "enclosure": null,
+ "firmware": null,
+ "net_voltages_v": {}
+}

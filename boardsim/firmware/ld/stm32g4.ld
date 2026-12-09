@@ -1,0 +1,7 @@
+/* STM32G474RE: 512 KiB flash, SRAM1+SRAM2 = 96 KiB contiguous at 0x20000000 */
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
+  RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 96K
+}
+INCLUDE sections.ld

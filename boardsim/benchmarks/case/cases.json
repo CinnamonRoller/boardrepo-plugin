@@ -1,0 +1,47 @@
+{
+  "_doc": "Case (enclosure) benchmarks. See README.md for sources. Run by tests/test_case.py.",
+  "air_properties_incropera_A4": {
+    "source": "Incropera et al., Fundamentals of Heat and Mass Transfer 7th ed., Table A.4 (air, 1 atm)",
+    "tol_rel": 0.02,
+    "note": "Incropera A.4 densities are 1-2 % below the ideal-gas value at 350-400 K; nu inherits it",
+    "points": [
+      {"T_K": 300, "k": 0.0263, "nu": 15.89e-6, "Pr": 0.707},
+      {"T_K": 350, "k": 0.0300, "nu": 20.92e-6, "Pr": 0.700},
+      {"T_K": 400, "k": 0.0338, "nu": 26.41e-6, "Pr": 0.690}
+    ]
+  },
+  "incropera_ex_9_2": {
+    "source": "Incropera 7th ed. Example 9.2: glass fire screen 0.71 m high x 1.02 m wide at 232 degC, room 23 degC; props at 400 K",
+    "inputs": {"H_m": 0.71, "W_m": 1.02, "Ts_c": 232, "Tinf_c": 23, "k": 0.0338, "nu": 26.41e-6, "alpha": 38.3e-6, "Pr": 0.690, "beta": 0.0025},
+    "expected": {"Ra": 1.813e9, "Nu": 147, "h": 7.0, "q_W": 1060},
+    "tol_rel": 0.01
+  },
+  "cengel_plate_orientations": {
+    "source": "Cengel & Ghajar, Heat and Mass Transfer 4th/5th ed., Example 9-3 'Cooling of a plate in different orientations': 0.6 m x 0.6 m plate, Ts 90 degC, air 30 degC; props at 60 degC: k 0.02808, nu 1.896e-5, Pr 0.7202, beta 1/333 K. Book answers quoted as recalled (see README); the hand calculation with the book's correlations is the tier-1 check.",
+    "inputs": {"L_m": 0.6, "Ts_c": 90, "Tinf_c": 30, "k": 0.02808, "nu": 1.896e-5, "Pr": 0.7202, "beta": 0.0030030},
+    "expected": {"vertical_h": 5.30, "vertical_Q": 115, "up_h": 6.42, "up_Q": 138.7, "down_h": 2.97, "down_Q": 64.2},
+    "tol_rel": 0.02
+  },
+  "hoffman_sealed_curve_example": {
+    "source": "Hoffman/nVent sealed-enclosure temperature-rise curve as worked in Elliott Electric and Border States guides: 48x36x16 in painted steel, 300 W, 42 ft2 -> 7.1 W/ft2 -> 30 degF (16.7 degC) rise. AutomationDirect empirical fit of the same curve: dT[degF] = 4.08*(W/ft2) + 1.1",
+    "inputs": {"inner_size_in": [36, 16, 48], "wall_mm": 1.9, "material": "steel-painted", "bottom": "free", "board_orientation": "vertical"},
+    "points_W": [100, 300, 600],
+    "tol_rel": 0.20
+  },
+  "esd_book_wall_flux_20K": {
+    "source": "Electronic Systems Design textbook, ch. 5.6 (TU Dresden IFTE, ifte.de/books/esd/esd_chap5.6.pdf) as quoted in web search results: sealed bare metallic enclosure up to 100 W/m2, painted 200 W/m2, 3 mm plastic 180 W/m2, for a 20 K temperature differential. Interpreted as wall (inner) surface to ambient; see README.",
+    "box_mm": [[160, 100, 60], [300, 200, 120], [600, 400, 200]],
+    "cases": [
+      {"material": "Al6061", "wall_mm": 2.0, "expected_W_m2": 100},
+      {"material": "steel-painted", "wall_mm": 1.5, "expected_W_m2": 200},
+      {"material": "PETG", "wall_mm": 3.0, "expected_W_m2": 180}
+    ],
+    "tol_rel": 0.30
+  },
+  "rule_of_thumb_sealed_plastic_h": {
+    "source": "Common sealed-enclosure rule dT = Q/(h*A), h ~ 5-6 W/m2K (eng-tips forum thread 'VFD enclosure passive cooling'; equivalent to the Hoffman curve's ~4.6 W/m2K at 7 W/ft2). Loose check: effective h (Q / (A_outer * dT_air)) of small sealed plastic boxes within 5.5 +/- ~35 % = 3.5-7.5 W/m2K.",
+    "boxes_mm": [[100, 70, 30], [160, 100, 60], [220, 150, 80]],
+    "power_W": [1, 3, 10],
+    "h_range": [3.5, 7.5]
+  }
+}

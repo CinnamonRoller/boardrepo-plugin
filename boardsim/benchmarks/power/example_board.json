@@ -1,0 +1,329 @@
+{
+ "name": "power-example",
+ "outline": [
+  [
+   0,
+   0
+  ],
+  [
+   50,
+   0
+  ],
+  [
+   50,
+   30
+  ],
+  [
+   0,
+   30
+  ]
+ ],
+ "stackup": [
+  {
+   "name": "F.Cu",
+   "kind": "copper",
+   "thickness_mm": 0.035,
+   "k_w_mk": null,
+   "k_inplane_w_mk": null
+  },
+  {
+   "name": "core",
+   "kind": "dielectric",
+   "thickness_mm": 1.5,
+   "k_w_mk": null,
+   "k_inplane_w_mk": null
+  },
+  {
+   "name": "B.Cu",
+   "kind": "copper",
+   "thickness_mm": 0.035,
+   "k_w_mk": null,
+   "k_inplane_w_mk": null
+  }
+ ],
+ "components": [
+  {
+   "ref": "J1",
+   "value": "Conn_01x02",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+12V_IN",
+    "2": "GND"
+   },
+   "params": {
+    "kind": "connector"
+   }
+  },
+  {
+   "ref": "F1",
+   "value": "2A",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+12V_IN",
+    "2": "+12V"
+   },
+   "params": {
+    "kind": "fuse",
+    "resistance_ohm": 0.01,
+    "current_rating_a": 3.0
+   }
+  },
+  {
+   "ref": "C1",
+   "value": "100u",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+12V",
+    "2": "GND"
+   },
+   "params": {
+    "kind": "capacitor"
+   }
+  },
+  {
+   "ref": "U1",
+   "value": "TPS54331",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+12V",
+    "2": "GND",
+    "3": "+5V"
+   },
+   "params": {
+    "kind": "regulator_buck",
+    "vout_v": 5.0,
+    "efficiency": 0.9,
+    "quiescent_a": 0.001,
+    "pinmap": {
+     "in": "1",
+     "gnd": "2",
+     "out": "3"
+    }
+   }
+  },
+  {
+   "ref": "C2",
+   "value": "10u",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "params": {
+    "kind": "capacitor"
+   }
+  },
+  {
+   "ref": "U2",
+   "value": "AMS1117-3.3",
+   "footprint": "SOT-223",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "GND",
+    "2": "+3V3",
+    "3": "+5V"
+   },
+   "params": {
+    "kind": "regulator_linear",
+    "vout_v": 3.3,
+    "quiescent_a": 0.005,
+    "dropout_v": 1.1,
+    "theta_ja_c_w": 90,
+    "tj_max_c": 125
+   }
+  },
+  {
+   "ref": "U3",
+   "value": "STM32G0",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "+3V3",
+    "4": "GATE_DRV"
+   },
+   "params": {
+    "kind": "mcu",
+    "current_a": 0.03,
+    "quiescent_a": 0.002
+   }
+  },
+  {
+   "ref": "R1",
+   "value": "1k",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+3V3",
+    "2": "LED_A"
+   },
+   "params": {
+    "kind": "resistor"
+   }
+  },
+  {
+   "ref": "D1",
+   "value": "LED red",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "GND",
+    "2": "LED_A"
+   },
+   "params": {
+    "kind": "led",
+    "vf_v": 2.0,
+    "vf_test_a": 0.02
+   }
+  },
+  {
+   "ref": "R3",
+   "value": "100",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "GATE_DRV",
+    "2": "GATE"
+   },
+   "params": {
+    "kind": "resistor"
+   }
+  },
+  {
+   "ref": "Q1",
+   "value": "AO3400",
+   "footprint": "SOT-23",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "GATE",
+    "2": "SENSE",
+    "3": "MOTOR-"
+   },
+   "params": {
+    "kind": "mosfet",
+    "rds_on_ohm": 0.02,
+    "rds_on_tc": 0.005,
+    "current_rating_a": 5.7,
+    "theta_ja_c_w": 100,
+    "tj_max_c": 150
+   }
+  },
+  {
+   "ref": "R2",
+   "value": "0R05",
+   "footprint": "2512",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "SENSE",
+    "2": "GND"
+   },
+   "params": {
+    "kind": "resistor",
+    "resistance_ohm": 0.05,
+    "power_rating_w": 1.0
+   }
+  },
+  {
+   "ref": "J2",
+   "value": "Motor",
+   "footprint": "",
+   "at": [
+    0.0,
+    0.0
+   ],
+   "rotation_deg": 0.0,
+   "side": "top",
+   "pins": {
+    "1": "+12V",
+    "2": "MOTOR-"
+   },
+   "params": {
+    "kind": "connector"
+   }
+  }
+ ],
+ "pads": [],
+ "tracks": [],
+ "vias": [],
+ "zones": [],
+ "nets": [
+  "+12V",
+  "+12V_IN",
+  "+3V3",
+  "+5V",
+  "GATE",
+  "GATE_DRV",
+  "GND",
+  "LED_A",
+  "MOTOR-",
+  "SENSE"
+ ],
+ "source": "benchmarks/power/example_board.json (hand-written)",
+ "outline_holes": []
+}

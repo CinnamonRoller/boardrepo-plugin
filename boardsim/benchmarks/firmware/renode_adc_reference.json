@@ -1,0 +1,7 @@
+{
+  "source": "Renode 1.15.3 tests/platforms/STM32F072b.robot, test case 'Should Read ADC' (Zephyr ADC sample on stm32f072b; Execute Command sysbus.adc SetDefaultValue <mV>; Wait For Line On Uart 'ADC reading: <code>'). STM32F0_ADC and STM32G0_ADC share Renode's STM32_ADC_Common model (Vref 3.3 V, 12 bit).",
+  "cases": [
+    {"mv": 600, "code": 745},
+    {"mv": 1200, "code": 1489}
+  ]
+}

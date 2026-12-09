@@ -106,6 +106,7 @@ class Board:
     zones: list[Zone] = field(default_factory=list)
     nets: list[str] = field(default_factory=list)
     source: str = ""                            # where it came from (file path / URL)
+    outline_holes: list[list[Point]] = field(default_factory=list)  # interior board cut-outs
 
     def copper_layers(self) -> list[Layer]:
         return [l for l in self.stackup if l.kind == "copper"]
