@@ -295,12 +295,11 @@ def test_ngspice42_regression_full():
     assert [c for c, s in expect.items() if s == "pass" and got[c] != "pass"] == []
 
 
-@pytest.mark.parametrize("case", ["IPULSE/ipulse.cir", "RLC/rlc.cir", "VSIN/vsin.cir", "RESISTOR_TD/temp_dep.cir"])
+@pytest.mark.parametrize("case", ["IPULSE/ipulse.cir", "VSIN/bug1679.cir", "RESISTOR_TD/temp_dep.cir", "INDUCTOR/inductor.cir",
+                                  "NPN_DC/npn1.cir", "VCVS/vcvs.cir", "DIODE/Zener_5229.cir"])
 def test_xyce_regression_sample(case):
     d = os.path.join(BENCH, "xyce")
     c = os.path.join(d, case)
-    if not os.path.exists(c):
-        pytest.skip("case not in curated subset")
     r = run_xyce_case(c, c + ".prn")
     assert r.status == "pass", (r.max_error, r.columns)
 
