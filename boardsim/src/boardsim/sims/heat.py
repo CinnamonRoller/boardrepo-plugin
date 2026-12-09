@@ -478,8 +478,10 @@ def _report(board, load, opts, stack, info, models, sol, bc, loss_note, t0) -> S
     return SimResult(
         sim="heat", ok=not any(f.severity == "error" for f in findings), summary=summary,
         findings=findings, data=data, assumptions=assumptions,
-        uncertainty="junction rise above ambient +/-25% (JEDEC theta_JA validation, see "
-                    "docs/notes/heat.md); board rise +/-20% (convection correlations)",
+        uncertainty="junction rise above ambient: tends to read LOW, real rise likely "
+                    "-5% to +30% of the reported value (JEDEC theta_JA validation: model "
+                    "under-predicts by 9-17%, see docs/notes/heat.md); board rise +/-20% "
+                    "(convection correlations)",
         engine=dict(ENGINE), runtime_s=time.perf_counter() - t0)
 
 

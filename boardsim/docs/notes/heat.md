@@ -28,7 +28,7 @@ Files: `sims/heat.py` (run, Board -> stack, components, report), `heat_grid.py` 
 ## Verification (details: benchmarks/heat/README.md)
 Analytic (slab, uniform plate, fin, Bessel point source, disc) to 1e-9 .. 3%; energy balance ~1e-12;
 convection correlations vs hand evaluation. JEDEC JESD51-7 theta_JA vs 9 TI datasheet rows (7 distinct parts/packages: LM358B, TLV9062,
-SN74HC04, SN74LVC1G04, LM1117, LM317): errors -10.5% .. -17.6%, mean -15% (always low = optimistic).
+SN74HC04, SN74LVC1G04, LM1117, LM317): errors -9.1% .. -16.9%, mean -13.9% (always low = optimistic; was -10.5..-17.6%, mean -14.8% before the 74.2 mm plane fix).
 Real boards (tinytapeout 4-layer, pic_programmer 2-layer) with 3 W on three ICs: 7.6 s / 4.7 s, energy balance exact.
 100x100 mm 4-layer, 0.5 mm, 400 vias: ~6 s (8 s under CPU contention).
 
@@ -40,8 +40,11 @@ Real boards (tinytapeout 4-layer, pic_programmer 2-layer) with 3 W on three ICs:
 * No change needed to model.py.
 
 ## Limitations
-* The -15% bias on JEDEC is not corrected; probable causes: ideal solid planes, ideal trace copper, h correlation at small
-  plates (Ra < 1e4 extrapolated), JEDEC environment differences. Not tuned to datasheets on purpose.
+* A -14% bias on JEDEC remains. Investigated (benchmarks/heat/README.md, table): JEDEC planes are 74.2 mm squares, not
+  full board (fixed, +0.9 pt); enclosure/h (x0.6 -> +2.4 pt), emissivity, orientation, edges, grid 0.25 mm (+1 pt), trace
+  width, package top path (+4.8 pt if removed, but it carries only ~5% of power) are all too weak to explain it. Most
+  sensitive and unresolved: FR-4 through-plane k / plane depth (k_z 0.2 gives -9%..+11% depending on package) and the
+  two-resistor package model. Not tuned to datasheets on purpose. JESD51-2A/-7 texts were not accessible offline.
 * Textbook worked examples not reproduced number-for-number; correlations checked against their printed equations.
 * Components do not shade the board surface; no component-to-component radiation/enclosure effects (Case module does the enclosure,
   re-run Heat with raised ambient). Radiation sink = ambient only (`surroundings_c` != ambient raises).

@@ -32,17 +32,38 @@ Values were extracted from the TI datasheet PDFs "Thermal Information" tables:
 
 | part / package | datasheet | theta_JA ds | theta_JC(top) | theta_JB | predicted high-K | error |
 |---|---|---|---|---|---|---|
-| LM358B D (SOIC-8) | SLOS068AB (Oct 2024) | 124.7 | 66.9 | 67.9 | 103.2 | -17.2% |
-| LM358B PW (TSSOP-8) | SLOS068AB | 171.7 | 68.8 | 99.2 | 143.6 | -16.4% |
-| TLV9062 D (SOIC-8) | SBOS839N | 157.6 | 104.6 | 99.7 | 131.2 | -16.8% |
-| TLV9062 PW (TSSOP-8) | SBOS839N | 205.1 | 93.7 | 135.7 | 175.3 | -14.5% |
-| SN74HC04 D (SOIC-14) | SCLS078H | 133.6 | 89.0 | 89.5 | 110.1 | -17.6% |
-| SN74LVC1G04 DBV (SOT-23-5) | SCES214AF (Oct 2025) | 357.1 | 263.7 | 264.4 | 309.6 | -13.3% |
-| LM1117 DCY (SOT-223) | SNOS412Q | 61.6 | 42.5 | 10.4 | 53.5 | -13.1% |
-| LM317 DCY legacy chip (SOT-223) | SLVS044Z | 66.8 | 43.2 | 16.9 | 59.8 | -10.5% |
-| LM317 DCY new chip (SOT-223) | SLVS044Z | 59.6 | 39.3 | 8.4 | 51.6 | -13.5% |
+| LM358B D (SOIC-8) | SLOS068AB (Oct 2024) | 124.7 | 66.9 | 67.9 | 104.1 | -16.5% |
+| LM358B PW (TSSOP-8) | SLOS068AB | 171.7 | 68.8 | 99.2 | 144.5 | -15.8% |
+| TLV9062 D (SOIC-8) | SBOS839N | 157.6 | 104.6 | 99.7 | 132.1 | -16.2% |
+| TLV9062 PW (TSSOP-8) | SBOS839N | 205.1 | 93.7 | 135.7 | 176.2 | -14.1% |
+| SN74HC04 D (SOIC-14) | SCLS078H | 133.6 | 89.0 | 89.5 | 111.0 | -16.9% |
+| SN74LVC1G04 DBV (SOT-23-5) | SCES214AF (Oct 2025) | 357.1 | 263.7 | 264.4 | 310.5 | -13.1% |
+| LM1117 DCY (SOT-223) | SNOS412Q | 61.6 | 42.5 | 10.4 | 54.5 | -11.6% |
+| LM317 DCY legacy chip (SOT-223) | SLVS044Z | 66.8 | 43.2 | 16.9 | 60.7 | -9.1% |
+| LM317 DCY new chip (SOT-223) | SLVS044Z | 59.6 | 39.3 | 8.4 | 52.5 | -11.9% |
 
-Mean error -15%, range -10.5% .. -17.6%: a consistent under-prediction (the model is slightly optimistic).
+Mean error -13.9%, range -9.1% .. -16.9%: still a consistent under-prediction (optimistic). Before the planes fix
+the numbers were -10.5% .. -17.6%, mean -14.8%.
+
+### Bias investigation (mean error on the 9 rows; baseline -14.8%, 0.5 mm cells, 0.5 W)
+| candidate | change | mean error | verdict |
+|---|---|---|---|
+| JESD51-7 internal planes | full-board -> 74.2 x 74.2 mm centred squares (ABLIC JEDEC-board page; JESD51-5/-7) | -13.9% | **applied** (physical board geometry) |
+| enclosure convection | all board-face h x0.8 / x0.6 (proxy for 1 ft^3 box) | -13.7% / -12.4% | not applied: h has weak leverage (board is spreading-limited, isothermal board only ~6 K/W); box dimensions/height not verifiable offline |
+| bottom face over floor | h_bottom 1.0 (conduction across ~25 mm gap) | ~+0.4% (3-part subset) | not applied (gap not verified) |
+| orientation | vertical board | -14.2% | wrong for JESD51-2A, not applied |
+| radiation | eps 0.9 -> 0.7 | -13.7% | 0.9 is right for solder mask/FR-4; linearisation is exact secant, not a cause |
+| edge convection off | | -14.6% | negligible |
+| package top path | theta_JC(top) path removed | -10.0% | top path carries only ~5% of power (small body); not over-credited, kept |
+| trace width | 0.2 / 0.35 mm | -13.7% / -16.6% | width not published in sources found; 0.25 kept |
+| grid | 0.25 mm cells (3 parts) | +0.2..+1.7 points | small; 0.5 kept for speed |
+| FR-4 through-plane k | 0.2 / 0.5 W/mK (3 parts) | up to +22 points / -9 points | dominant but package-dependent and not a published JEDEC number; 0.3 kept |
+
+Conclusion: no single physical correction found closes the gap; the 74.2 mm planes are the only change applied.
+The remaining ~-14% is most plausibly the board's vertical FR-4 coupling to the planes (k_z, plane depth, not
+fixed by the JEDEC text found) combined with the datasheet-derived two-resistor package model (theta_JB already
+contains board spreading). Not fitted on purpose. Sources: JESD51-2A/-7 full texts could not be reached offline;
+web search only confirmed the ABLIC 114.3 x 76.2 mm board with 74.2 mm planes.
 Test tolerance is 25%. Low-K (JESD51-3) predictions are in `jedec/results.json`; TI does not publish
 low-K numbers for these parts, so only the physics check "low-K is >15% hotter than high-K" is tested
 (SOT-223 ratio ~1.9x, consistent with TI's own copper-area tables in SNOS412Q).

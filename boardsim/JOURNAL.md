@@ -81,12 +81,16 @@ section. "**Look at**" marks items that need your judgement.
   works end-to-end and is kept, flagged `platform_approximate` (not verified against hardware).
 - **Copper:** DC only; tilted (non-45°/90°) traces carry up to +2.4% resistance error at
   0.1 mm cells from grid staircasing (+1.2% at 0.05 mm). Via current ratings are rough.
-- **Heat under-predicts JEDEC θJA by 10–18% (mean −15%)** across nine TI datasheet rows
-  (LM358B, TLV9062, SN74HC04, SN74LVC1G04, LM1117, LM317). Always low, never high, so it's
-  a systematic bias, not noise — likely optimistic convection/radiation or missing
-  package-internal spreading. Until fixed, real junction temps may be ~15% hotter (in rise
-  above ambient) than reported. **Look at:** whether to calibrate it out or find the cause
-  (I'd find the cause first). No JESD51-3 low-K data to compare against; no shading by parts.
+- **Heat under-predicts JEDEC θJA by 9–17% (mean −14%).** Investigated (Sonnet): no single
+  physical cause. One real fix (JESD51-7's internal planes are 74.2 mm squares, not
+  full-board) moved it +0.9 points. Each other candidate (test-box airflow, emissivity, board
+  orientation, trace pattern, grid size) moves it only 0.2–2.4 points. The results are very
+  sensitive to FR-4's through-plane conductivity and to the simple two-resistor package
+  model (θJC + θJB), which published literature says is only good to roughly ±20–30% anyway.
+  **My decision:** no fudge factor. Accept it as a known bias, state it in Heat's
+  `uncertainty` text, and fix it properly later with better package models (e.g. DELPHI
+  compact models) when we have measured data. **Look at:** in practice, add ~15% to
+  predicted temperature *rise* for small packages until then.
 - **Case:** vendor datasheet pages were blocked by the network, so material values
   (HDT, k, emissivity) are typical values from memory/search extracts, flagged "typical" in
   `materials.py`. **Look at:** check the plastics you actually print with against their TDS.
