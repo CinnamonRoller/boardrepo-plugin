@@ -30,6 +30,9 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Decisions
 
+- **Subagents run on Sonnet (your standing default).** The orchestrator stays on the session's
+  model for review and design calls; all delegated build work uses Sonnet to save credits.
+  (Before this, the first seven subagents ran on Opus.)
 - **No STM32G4 for now (your call).** Firmware emulation uses chips Renode already models
   (STM32G0 / F4). Matching Cuprio's exact demo is not a goal; G4 support is a later feature.
 
