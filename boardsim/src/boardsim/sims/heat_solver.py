@@ -399,11 +399,13 @@ def solve_stack(stack: PlaneStack, q_planes: list[np.ndarray], nodes: list[Lumpe
                     "factorisations": n_fact, "pcg_solves": n_cg})
 
 
-def uniform_stack(grid: Grid, mask: np.ndarray, kt_planes: list[float], gz_gaps: list[float],
+def uniform_stack(grid: Grid, mask: np.ndarray, kt_planes: list[float],
+                  gz_gaps: list[float] | None = None,
                   edge_t_m: list[float] | None = None) -> PlaneStack:
     """Convenience: homogeneous planes (for analytic benchmarks)."""
     sh = grid.shape
     P = len(kt_planes)
+    gz_gaps = gz_gaps or []
     return PlaneStack(grid=grid, mask=mask, names=[f"P{i}" for i in range(P)],
                       kt=[np.full(sh, float(k)) for k in kt_planes],
                       gz=[np.full(sh, float(gv)) for gv in gz_gaps],

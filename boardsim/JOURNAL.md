@@ -60,6 +60,12 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Limitations / open issues
 
+- **Heat under-predicts JEDEC θJA by 10–18% (mean −15%)** across nine TI datasheet rows
+  (LM358B, TLV9062, SN74HC04, SN74LVC1G04, LM1117, LM317). Always low, never high, so it's
+  a systematic bias, not noise — likely optimistic convection/radiation or missing
+  package-internal spreading. Until fixed, real junction temps may be ~15% hotter (in rise
+  above ambient) than reported. **Look at:** whether to calibrate it out or find the cause
+  (I'd find the cause first). No JESD51-3 low-K data to compare against; no shading by parts.
 - **Case:** vendor datasheet pages were blocked by the network, so material values
   (HDT, k, emissivity) are typical values from memory/search extracts, flagged "typical" in
   `materials.py`. **Look at:** check the plastics you actually print with against their TDS.
@@ -73,6 +79,9 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Heat done (Sonnet): 34 tests (21 fast, 13 slow ≈90 s). Hand-calculated cases 1e-9 to 3%,
+  energy balance ≈1e-12, JEDEC θJA −10.5% to −17.6% vs datasheets. 100×100 mm 4-layer at
+  0.5 mm ≈6 s; real KiCad boards 5–8 s.
 - Resumed at 5 a.m. Eastern (scheduled). Same machine, nothing lost. Four Sonnet subagents
   finishing copper, heat, circuit/power and firmware from their partial files.
 - Measured-board research done (`benchmarks/system/`, `docs/notes/system-benchmarks.md`):

@@ -1,0 +1,101 @@
+[
+ {
+  "part": "LM358B",
+  "package": "SOIC-8",
+  "source": "TI SLOS068AB (Oct 2024), D package",
+  "datasheet_theta_ja": 124.7,
+  "theta_jc_top": 66.9,
+  "theta_jb": 67.9,
+  "predicted_high_k": 103.2,
+  "error_high_k": -0.172,
+  "predicted_low_k": 155.4
+ },
+ {
+  "part": "TLV9062",
+  "package": "SOIC-8",
+  "source": "TI SBOS839N, D package",
+  "datasheet_theta_ja": 157.6,
+  "theta_jc_top": 104.6,
+  "theta_jb": 99.7,
+  "predicted_high_k": 131.2,
+  "error_high_k": -0.168,
+  "predicted_low_k": 181.5
+ },
+ {
+  "part": "LM358B",
+  "package": "TSSOP-8",
+  "source": "TI SLOS068AB, PW package",
+  "datasheet_theta_ja": 171.7,
+  "theta_jc_top": 68.8,
+  "theta_jb": 99.2,
+  "predicted_high_k": 143.6,
+  "error_high_k": -0.164,
+  "predicted_low_k": 194.1
+ },
+ {
+  "part": "TLV9062",
+  "package": "TSSOP-8",
+  "source": "TI SBOS839N, PW package",
+  "datasheet_theta_ja": 205.1,
+  "theta_jc_top": 93.7,
+  "theta_jb": 135.7,
+  "predicted_high_k": 175.3,
+  "error_high_k": -0.145,
+  "predicted_low_k": 224.1
+ },
+ {
+  "part": "SN74HC04",
+  "package": "SOIC-14",
+  "source": "TI SCLS078H, D package",
+  "datasheet_theta_ja": 133.6,
+  "theta_jc_top": 89.0,
+  "theta_jb": 89.5,
+  "predicted_high_k": 110.1,
+  "error_high_k": -0.176,
+  "predicted_low_k": 149.0
+ },
+ {
+  "part": "SN74LVC1G04",
+  "package": "SOT-23-5",
+  "source": "TI SCES214AF, DBV package",
+  "datasheet_theta_ja": 357.1,
+  "theta_jc_top": 263.7,
+  "theta_jb": 264.4,
+  "predicted_high_k": 309.6,
+  "error_high_k": -0.133,
+  "predicted_low_k": 378.4
+ },
+ {
+  "part": "LM1117",
+  "package": "SOT-223",
+  "source": "TI SNOS412Q, DCY package",
+  "datasheet_theta_ja": 61.6,
+  "theta_jc_top": 42.5,
+  "theta_jb": 10.4,
+  "predicted_high_k": 53.5,
+  "error_high_k": -0.131,
+  "predicted_low_k": 114.5
+ },
+ {
+  "part": "LM317 (legacy)",
+  "package": "SOT-223",
+  "source": "TI SLVS044Z, DCY package",
+  "datasheet_theta_ja": 66.8,
+  "theta_jc_top": 43.2,
+  "theta_jb": 16.9,
+  "predicted_high_k": 59.8,
+  "error_high_k": -0.105,
+  "predicted_low_k": 120.2
+ },
+ {
+  "part": "LM317 (new chip)",
+  "package": "SOT-223",
+  "source": "TI SLVS044Z, DCY package",
+  "datasheet_theta_ja": 59.6,
+  "theta_jc_top": 39.3,
+  "theta_jb": 8.4,
+  "predicted_high_k": 51.6,
+  "error_high_k": -0.135,
+  "predicted_low_k": 112.7
+ }
+]

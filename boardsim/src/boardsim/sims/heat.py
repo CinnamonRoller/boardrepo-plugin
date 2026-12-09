@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import math
 import time
+import warnings
 
 import numpy as np
 
@@ -40,6 +41,8 @@ ENGINE = {"heat": "boardsim layered finite-volume solver 0.1", "linear_solver": 
 PASSIVE_KINDS = {"resistor", "capacitor", "inductor", "fuse", "connector"}
 SEMI_KINDS = {"diode", "mosfet", "bjt", "regulator_linear", "regulator_buck", "mcu", "ic", "led"}
 DEFAULT_TJ_MAX_C = 125.0
+MIN_DRILL_MM = 0.05       # drills below this are treated as missing ...
+DEFAULT_DRILL_MM = 0.3    # ... and replaced by this
 
 
 # ------------------------------------------------------------------ stack building
@@ -177,8 +180,10 @@ def build_stack(board: Board, cell_mm: float, ss: int = 4):
     barrels += [(pd.at, pd.drill_mm, 0.025, cu_names) for pd in board.pads if pd.drill_mm]
     gz_maps = [g.copy() for g, _ in gz]
     for at, drill, plating, span in barrels:
-        if not span or drill is None or drill <= 0:
+        if not span or drill is None:
             continue
+        if drill < MIN_DRILL_MM:          # missing / bogus drill data -> default barrel
+            drill = DEFAULT_DRILL_MM
         idxs = [plane_of[s] for s in span if s in plane_of]
         if len(idxs) < 2:
             continue
@@ -326,8 +331,8 @@ def downsample(arr: np.ndarray, max_cells: int, decimals: int = 2) -> tuple[list
     py, px = (-ny) % f, (-nx) % f
     a = np.pad(arr, ((0, py), (0, px)), constant_values=np.nan)
     a = a.reshape(a.shape[0] // f, f, a.shape[1] // f, f)
-    with np.errstate(invalid="ignore"), np.testing.suppress_warnings() as sup:
-        sup.filter(RuntimeWarning)
+    with np.errstate(invalid="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
         m = np.nanmean(a, axis=(1, 3))
     out = [[None if not np.isfinite(v) else round(float(v), decimals) for v in row] for row in m]
     return out, f
@@ -424,7 +429,7 @@ def _report(board, load, opts, stack, info, models, sol, bc, loss_note, t0) -> S
     bmax = max(v["max_c"] for v in layers.values())
     board_limit = float(opts.get("board_max_c", 105.0))
     if bmax > board_limit:
-        iy, ix = np.unravel_index(np.nanargmax(np.nanmax(np.stack(sol.t_planes), axis=0)),
+        iy, ix = np.unravel_index(np.argmax(np.nan_to_num(np.max(np.stack(sol.t_planes), axis=0), nan=-1e9)),
                                   stack.grid.shape)
         xc, yc = stack.grid.centers()
         findings.append(Finding("warning", f"board at ({xc[ix]:.1f}, {yc[iy]:.1f}) mm",
