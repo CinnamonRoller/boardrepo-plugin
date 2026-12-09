@@ -2,16 +2,13 @@
 
 ## ⏸ Paused here (where we left off)
 
-Paused at your request. All work is committed **locally** in the cloud session; the last
-commits are **not on GitHub yet** (see "Waiting on you").
+Paused at your request. All work is committed and pushed to `board-sim` on your fork.
 
-**Waiting on you**
-- **Force-push decision.** Six KiCad files converted from TI reference designs were briefly
-  pushed to your public fork. TI's licence may not allow redistribution. I rewrote the local
-  branch so they're in no commit (kept locally, gitignored; `benchmarks/system/tools/
-  fetch_and_convert.sh` regenerates them). Making GitHub match needs a force-push of
-  `board-sim`, which the safety check left to you. Until then local and GitHub have diverged.
-  Alternative: a normal commit deleting them (they'd stay in GitHub history).
+**Resolved:** the TI design files were removed from GitHub by force-pushing `board-sim`
+(history after the first scaffold commit squashed into one commit). They're kept locally only,
+gitignored, for private benchmarking; `benchmarks/system/tools/fetch_and_convert.sh`
+regenerates them on a fresh machine. GitHub may keep the old commits reachable by direct
+link for a while; GitHub support can purge them if needed.
 
 **Module status**
 | Module | State |
