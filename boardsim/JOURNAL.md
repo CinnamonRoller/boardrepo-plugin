@@ -30,6 +30,13 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Decisions
 
+- **Third-party test data is downloaded, not committed, when its licence doesn't fit MIT.**
+  Xyce's regression circuits are GPLv3 (and the subagent had vendored them without the GPL
+  text); TI's layouts aren't redistributable. Both now come from pinned fetch scripts
+  (`benchmarks/circuit/tools/fetch_xyce.py`, `benchmarks/system/tools/fetch_and_convert.sh`)
+  and their tests skip when absent. ngspice's regression files are BSD and stay committed
+  with their licence. **Look at:** some earlier work-in-progress commits on `board-sim` still
+  contain the Xyce files; squash the branch when opening a pull request upstream.
 - **Subagents run on Sonnet (your standing default).** The orchestrator stays on the session's
   model for review and design calls; all delegated build work uses Sonnet to save credits.
   (Before this, the first seven subagents ran on Opus.)
@@ -60,6 +67,10 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Limitations / open issues
 
+- **Circuit:** regulators are ideal behavioural sources; generic device models are only as
+  good as the datasheet values given. 7 of 49 ngspice-42 reference cases fail — for the 5
+  checked, the installed ngspice-42 disagrees with its own tag's reference output too
+  (reference files likely regenerated after the release).
 - **Firmware: Renode's own test suite can't run here.** All 32 selected Robot tests fail
   because they download firmware from `dl.antmicro.com`, which this environment's network
   blocks (HTTP 403). Our own ADC checks do pass, including reproducing Renode's published F072
@@ -89,6 +100,10 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Circuit + Power done (Sonnet): 49 tests. Hand-calculated circuits within 0.5%; ngspice-42
+  reference suite 42/49 pass (86%, 58 excluded, mostly `.control` scripts); Xyce curated
+  subset 51/73 (70%), full runnable pool 167/200 (83%). Power budget = hand calculation
+  within 0.5% and = Circuit within 0.2% per part.
 - Copper done (Sonnet): 18 tests. Straight/parallel traces, via barrel, via-array split
   within 1%; L-corner 0.561 vs 0.559 squares; disc −0.6%; IPC-2221 matches published values.
   100×100 mm 4-layer at 0.2 mm in ~4 s on one core.

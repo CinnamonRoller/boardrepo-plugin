@@ -52,8 +52,8 @@ analysis=None)` (any SPICE deck, returns raw vectors), `build_netlist`, and `boa
    * Xyce_Regression: curated 73 circuits (one per test directory, rule fixed in advance): **51 pass
      (70 %)**, 22 fail; over the full runnable pool 167/200 (83 %).  Exclusions and reasons are
      tabulated in the README (includes, Y-devices, `.step`, `.global_param`, `.measure`, ...).
-   Earlier in this work gold files were taken from ngspice HEAD, which disagreed with ngspice 42 at
-   the 1e-3 level; the stored gold is now strictly the `ngspice-42` tag.
+   Earlier in this work gold files were taken from ngspice HEAD, which did not match ngspice 42's own
+   printout; the stored gold is now strictly the `ngspice-42` tag.
 3. Power equals Circuit on `benchmarks/power/example_board.json` to 0.2 %.
 
 ## Decisions

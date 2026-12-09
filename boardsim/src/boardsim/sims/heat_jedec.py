@@ -5,7 +5,7 @@ Board geometry (see benchmarks/heat/jedec/README.md for sources and the assumpti
   76.2 x 114.3 x 1.6 mm FR-4 (SPRA953C; JESD51-3/-7 board for packages < 27 mm),
   2 oz (0.071 mm) signal traces 25 mm long from each lead (SZZA017A Table 1: 0.0028 in thick,
   0.98 in long), high-K: two 1 oz (0.0356 mm) solid internal planes (SZZA017A: 0.0014 in),
-  assumed 0.5 mm below each surface, not connected to the package (no thermal vias).
+  square 74.2 x 74.2 mm centred, assumed 0.5 mm below each surface, not connected to the package (no thermal vias).
 """
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ BOARD_H = 76.2
 TRACE_LEN = 25.0
 TRACE_T = 0.071
 PLANE_T = 0.0356
+PLANE_SIZE = 74.2       # internal planes are 74.2 x 74.2 mm squares, centred (JESD51-5/-7 board; ABLIC
+                        # thermal-resistance page lists the same JEDEC-sized board), NOT full-board
 
 
 @dataclass
@@ -68,7 +70,7 @@ def jedec_stackup(kind: str = "high") -> list[Layer]:
 def jedec_board(package: str | PackageSpec, kind: str = "high", *, theta_jb: float | None = None,
                 theta_jc: float | None = None, theta_ja: float | None = None,
                 power_w: float = 1.0, trace_w_mm: float | None = None,
-                plane_inset_mm: float = 1.0) -> tuple[Board, LoadCase]:
+                plane_size_mm: float | None = PLANE_SIZE) -> tuple[Board, LoadCase]:
     """A JEDEC test board with one package at its centre dissipating ``power_w``."""
     pk = PACKAGES[package] if isinstance(package, str) else package
     cx, cy = BOARD_W / 2, BOARD_H / 2
@@ -88,8 +90,12 @@ def jedec_board(package: str | PackageSpec, kind: str = "high", *, theta_jb: flo
         tracks.append(Track("F.Cu", at, end, tw, f"N{i + 1}"))
     zones = []
     if kind == "high":
-        e = plane_inset_mm
-        poly = [(e, e), (BOARD_W - e, e), (BOARD_W - e, BOARD_H - e), (e, BOARD_H - e)]
+        if plane_size_mm is None:           # full-board planes (previous, non-JEDEC model)
+            x0, x1, y0, y1 = 1.0, BOARD_W - 1.0, 1.0, BOARD_H - 1.0
+        else:
+            hs = plane_size_mm / 2
+            x0, x1, y0, y1 = cx - hs, cx + hs, cy - hs, cy + hs
+        poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         zones = [Zone("In1.Cu", "GND", poly), Zone("In2.Cu", "PWR", poly)]
     params = {"kind": "ic", "body_size_mm": list(pk.body_mm), "power_w": power_w}
     if theta_jb is not None:

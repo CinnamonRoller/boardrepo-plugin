@@ -1,6 +1,6 @@
 # Notice: Xyce_Regression test files
 
-The `*.cir` and `*.cir.prn` files in this directory are copied unmodified from
+The `*.cir` and `*.cir.prn` files used here are NOT committed (they are GPLv3 and this repo is\nMIT). `../tools/fetch_xyce.py` downloads them, unmodified, from
 https://github.com/Xyce/Xyce_Regression (commit 480cd7ace5a50ca242fcfa73a3ca3a54c008ff40,
 `Netlists/<DIR>/` and `OutputData/<DIR>/`).
 

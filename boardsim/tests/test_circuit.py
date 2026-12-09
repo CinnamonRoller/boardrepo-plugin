@@ -295,10 +295,17 @@ def test_ngspice42_regression_full():
     assert [c for c, s in expect.items() if s == "pass" and got[c] != "pass"] == []
 
 
+def _need_xyce(d):
+    # GPLv3 test data is not committed; fetch with benchmarks/circuit/tools/fetch_xyce.py
+    if not os.path.isdir(os.path.join(d, "IPULSE")):
+        pytest.skip("Xyce regression files not fetched (run benchmarks/circuit/tools/fetch_xyce.py)")
+
+
 @pytest.mark.parametrize("case", ["IPULSE/ipulse.cir", "VSIN/bug1679.cir", "RESISTOR_TD/temp_dep.cir", "INDUCTOR/inductor.cir",
                                   "NPN_DC/npn1.cir", "VCVS/vcvs.cir", "DIODE/Zener_5229.cir"])
 def test_xyce_regression_sample(case):
     d = os.path.join(BENCH, "xyce")
+    _need_xyce(d)
     c = os.path.join(d, case)
     r = run_xyce_case(c, c + ".prn")
     assert r.status == "pass", (r.max_error, r.columns)
@@ -307,6 +314,7 @@ def test_xyce_regression_sample(case):
 @pytest.mark.slow
 def test_xyce_regression_full():
     d = os.path.join(BENCH, "xyce")
+    _need_xyce(d)
     m = _manifest("xyce")
     assert 30 <= len(m["cases"]) <= 100
     got = {}
