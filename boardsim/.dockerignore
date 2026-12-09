@@ -1,0 +1,15 @@
+.git
+**/__pycache__
+**/*.pyc
+*.egg-info
+.pytest_cache
+build
+dist
+.venv
+# not needed at runtime (tests and benchmark data stay out of the image)
+tests/
+benchmarks/
+docs/
+firmware/build/
+JOURNAL.md
+VISION.md

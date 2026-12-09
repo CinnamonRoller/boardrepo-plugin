@@ -67,6 +67,12 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Limitations / open issues
 
+- **Docker image never built.** The Docker daemon isn't running in the cloud session and
+  starting it was blocked, so `Dockerfile` is untested. **Look at:** `docker build -t boardsim
+  boardsim/` on your machine; that's the image Modal will use later.
+- **MCP:** tested with the `mcp` 2.x SDK only (1.x code path written, not exercised).
+- **Power vs Circuit:** differ ~6% on a 2 mW resistor once an LED warms (Power uses a fixed
+  LED forward voltage, Circuit a temperature-dependent diode). Expected; tolerance loosened.
 - **Circuit:** regulators are ideal behavioural sources; generic device models are only as
   good as the datasheet values given. 7 of 49 ngspice-42 reference cases fail — for the 5
   checked, the installed ngspice-42 disagrees with its own tag's reference output too
@@ -104,6 +110,10 @@ section. "**Look at**" marks items that need your judgement.
 
 ## Progress log
 
+- Phase 2 done (Sonnet): coupled runner (`coupled.run_all`), CLI (`boardsim run/import/
+  example-load`), MCP server, Dockerfile, README. 22 tests. I fixed the example board (all
+  parts were stacked at (0,0) → ~1000 °C nonsense) and missing package data in built wheels.
+  Whole fast suite: 252 passed (2.5 min).
 - Circuit + Power done (Sonnet): 49 tests. Hand-calculated circuits within 0.5%; ngspice-42
   reference suite 42/49 pass (86%, 58 excluded, mostly `.control` scripts); Xyce curated
   subset 51/73 (70%), full runnable pool 167/200 (83%). Power budget = hand calculation

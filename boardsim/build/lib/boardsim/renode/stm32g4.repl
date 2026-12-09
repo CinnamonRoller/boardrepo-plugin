@@ -1,0 +1,160 @@
+// boardsim approximation of an STM32G4 (G431/G474/G491 class; Cortex-M4F) for Renode 1.15.
+// Renode ships no STM32G4 platform. This file reuses Renode's generic STM32 models where the
+// G4 silicon uses the same IP block as an already-modelled STM32 (USART = STM32F7_USART,
+// GPIO = STM32_GPIOPort, timers = STM32_Timer, SPI = STM32SPI, I2C = STM32F7_I2C, IWDG),
+// at the G4 addresses from RM0440. The RCC and the ADCs (G4's ADC has SQRx sequence registers,
+// which no Renode ADC model implements) are small Python peripherals. The ADC blocks are
+// generated per run by boardsim (renode/__init__.py: stm32g4_adc_script) with the channel
+// codes computed from the circuit's node voltages, and appended below the marker line.
+// NOT modelled: EXTI, DMA/DMAMUX, FDCAN, OPAMP/COMP/DAC, HRTIM, USB, CORDIC/FMAC, flash ECC,
+// clock tree timing (USART/timers run on fixed model frequencies).
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x80000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+ccmsram: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x8000
+
+systemMemory: Memory.MappedMemory @ sysbus 0x1FFF0000
+    size: 0x10000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 170000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4f"
+    nvic: nvic
+
+usart1: UART.STM32F7_USART @ sysbus 0x40013800
+    frequency: 170000000
+    IRQ -> nvic@37
+
+usart2: UART.STM32F7_USART @ sysbus 0x40004400
+    frequency: 170000000
+    IRQ -> nvic@38
+
+usart3: UART.STM32F7_USART @ sysbus 0x40004800
+    frequency: 170000000
+    IRQ -> nvic@39
+
+uart4: UART.STM32F7_USART @ sysbus 0x40004C00
+    frequency: 170000000
+    IRQ -> nvic@52
+
+uart5: UART.STM32F7_USART @ sysbus 0x40005000
+    frequency: 170000000
+    IRQ -> nvic@53
+
+lpuart1: UART.STM32F7_USART @ sysbus 0x40008000
+    frequency: 170000000
+    lowPowerMode: true
+    IRQ -> nvic@91
+
+gpioPortA: GPIOPort.STM32_GPIOPort @ sysbus <0x48000000, +0x400>
+    modeResetValue: 0xABFFFFFF
+    pullUpPullDownResetValue: 0x64000000
+
+gpioPortB: GPIOPort.STM32_GPIOPort @ sysbus <0x48000400, +0x400>
+    modeResetValue: 0xFFFFFEBF
+    pullUpPullDownResetValue: 0x00000100
+
+gpioPortC: GPIOPort.STM32_GPIOPort @ sysbus <0x48000800, +0x400>
+    modeResetValue: 0xFFFFFFFF
+
+gpioPortD: GPIOPort.STM32_GPIOPort @ sysbus <0x48000C00, +0x400>
+    modeResetValue: 0xFFFFFFFF
+
+gpioPortE: GPIOPort.STM32_GPIOPort @ sysbus <0x48001000, +0x400>
+    modeResetValue: 0xFFFFFFFF
+
+gpioPortF: GPIOPort.STM32_GPIOPort @ sysbus <0x48001400, +0x400>
+    modeResetValue: 0xFFFFFFFF
+
+gpioPortG: GPIOPort.STM32_GPIOPort @ sysbus <0x48001800, +0x400>
+    modeResetValue: 0xFFFFFFFF
+
+spi1: SPI.STM32SPI @ sysbus 0x40013000
+    IRQ -> nvic@35
+
+spi2: SPI.STM32SPI @ sysbus 0x40003800
+    IRQ -> nvic@36
+
+spi3: SPI.STM32SPI @ sysbus 0x40003C00
+    IRQ -> nvic@51
+
+i2c1: I2C.STM32F7_I2C @ sysbus 0x40005400
+    EventInterrupt -> nvic@31
+    ErrorInterrupt -> nvic@32
+
+i2c2: I2C.STM32F7_I2C @ sysbus 0x40005800
+    EventInterrupt -> nvic@33
+    ErrorInterrupt -> nvic@34
+
+timer2: Timers.STM32_Timer @ sysbus 0x40000000
+    frequency: 170000000
+    initialLimit: 0xFFFFFFFF
+    -> nvic@28
+
+timer3: Timers.STM32_Timer @ sysbus 0x40000400
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@29
+
+timer4: Timers.STM32_Timer @ sysbus 0x40000800
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@30
+
+timer6: Timers.STM32_Timer @ sysbus 0x40001000
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@54
+
+timer7: Timers.STM32_Timer @ sysbus 0x40001400
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@55
+
+iwdg: Timers.STM32_IndependentWatchdog @ sysbus 0x40003000
+    frequency: 32000
+
+// PWR, FLASH interface, SYSCFG: plain read-back registers (HAL writes then reads back;
+// PWR_SR2.VOSF reads 0 = voltage scaling done; FLASH_ACR latency reads back as written).
+pwr: Memory.MappedMemory @ sysbus 0x40007000
+    size: 0x400
+
+flashInterface: Memory.MappedMemory @ sysbus 0x40022000
+    size: 0x400
+
+syscfg: Memory.MappedMemory @ sysbus 0x40010000
+    size: 0x400
+
+// RCC: registers read back as written, with ready flags mirroring their enable bits
+// (HSIRDY<-HSION, HSERDY<-HSEON, PLLRDY<-PLLON, SWS<-SW, LSERDY<-LSEON, LSIRDY<-LSION).
+rcc: Python.PythonPeripheral @ sysbus 0x40021000
+    size: 0x400
+    initable: true
+    script: '''
+if request.isInit:
+    regs = {0x00: 0x00000063, 0x08: 0x00000005}
+elif request.isWrite:
+    regs[int(request.offset)] = int(request.value)
+elif request.isRead:
+    v = int(regs.get(int(request.offset), 0))
+    if request.offset == 0x00:
+        v = (v & (0xFFFFFFFF ^ 0x02020400)) | (((v >> 8) & 1) << 10) | (((v >> 16) & 1) << 17) | (((v >> 24) & 1) << 25)
+    elif request.offset == 0x08:
+        v = (v & (0xFFFFFFFF ^ 0xC)) | ((v & 3) << 2)
+    elif request.offset == 0x90:
+        v = (v & (0xFFFFFFFF ^ 2)) | ((v & 1) << 1)
+    elif request.offset == 0x94:
+        v = (v & (0xFFFFFFFF ^ 2)) | ((v & 1) << 1)
+    request.value = v
+'''
+
+// ---- boardsim generated ADC blocks below ----

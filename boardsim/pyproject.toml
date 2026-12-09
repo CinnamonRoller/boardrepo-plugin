@@ -20,6 +20,9 @@ boardsim = "boardsim.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+boardsim = ["renode/*.repl", "renode/*.resc", "spice/*.lib", "spice/*.mod"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
